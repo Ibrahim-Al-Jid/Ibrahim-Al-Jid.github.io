@@ -14,15 +14,15 @@ identity:
   # phone omitted (ASSUMPTION: not published without his explicit yes)
 
 education:
-  degree: B.Sc. in Data Science
-  faculty: Faculty of Computer Science and Information Technology
+  degree: Final-year student
+  faculty: Faculty of Computers and Information
   university: Helwan National University (HNU)
   years: Expected 2027
-  gpa: GPA 3.0 / 4.0 (Very Good)
+  gpa: GPA 3.0 (Very Good)
 
 languages:
   - Arabic (native)
-  - English (professional working proficiency)  # ASSUMPTION: level, adjustable
+  - English
 
 skills:
   languages: Python, TypeScript/JavaScript, SQL (PostgreSQL, Oracle, T-SQL), PL/pgSQL
@@ -35,7 +35,7 @@ skills:
 
 projects:
   basira:
-    name: Basira, multi-agent security review (graduation project)
+    name: Basira, multi-agent security review (flagship project)
     link: github.com/Ibrahim-Al-Jid/Basira
     stack: Python, LangGraph, FastAPI, PostgreSQL, React
     bullets:
@@ -148,27 +148,27 @@ projects:
 
 variants:
   master:
-    headline: AI Engineer & Data Scientist
-    summary: Final-year Data Science student who builds multi-agent AI systems and the production software around them. Ships tested, documented, bilingual (EN/AR) software with honest, quantified evaluation.
+    headline: AI Engineer
+    summary: Final-year student who builds multi-agent AI systems and the production software around them. Ships tested, documented, bilingual (EN/AR) software with honest, quantified evaluation.
     skills_order: [languages, ai_agents, data_ml, web, infra, bi, fundamentals]
     projects: [basira, warsha, mlhub, mcp, trendora]
   front-end:
     headline: Front-End Engineer
-    summary: Final-year Data Science student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
+    summary: Final-year student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
     skills_order: [web, languages, infra, ai_agents, data_ml, bi]
     projects: [trendora, campus, san3a, voltex, basira]
   data-analysis:
     headline: Data Analyst
-    summary: "Final-year Data Science student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results."
+    summary: "Final-year student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results."
     skills_order: [data_ml, bi, languages, fundamentals, web, infra]
     projects: [mlhub, powerbi, covid, datagent, deposit, churn]
   ml-ai-engineer:
     headline: ML / AI Engineer
-    summary: "Final-year Data Science student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Graduation project: a multi-agent security reviewer evaluated on real vulnerable targets."
+    summary: "Final-year student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Flagship project: a multi-agent security reviewer evaluated on real vulnerable targets."
     skills_order: [ai_agents, data_ml, languages, infra, web, fundamentals]
     projects: [basira, warsha, mcp, receipts, fraud]
   backend-fullstack:
     headline: Backend / Full-Stack Engineer
-    summary: "Final-year Data Science student building tested, documented backends and the products around them: FastAPI, PostgreSQL, Docker, React. Rules in code, documented limits."
+    summary: "Final-year student building tested, documented backends and the products around them: FastAPI, PostgreSQL, Docker, React. Rules in code, documented limits."
     skills_order: [web, languages, infra, ai_agents, data_ml, bi]
     projects: [trendora, campus, warsha, basira, voltex]

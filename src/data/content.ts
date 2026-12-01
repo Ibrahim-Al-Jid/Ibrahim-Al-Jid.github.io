@@ -19,7 +19,7 @@ export const hero = {
     eyebrow: 'AI Engineer · Cairo, Egypt',
     titleA: 'I build AI agents',
     titleB: 'and the production software around them.',
-    sub: 'Final-year Data Science student at Helwan National University. Multi-agent systems, full-stack products, and machine learning with honest, measured results.',
+    sub: 'Final-year student at the Faculty of Computers and Information, Helwan National University. Multi-agent systems, full-stack products, and machine learning with honest, measured results.',
     ctaWork: 'View my work',
     ctaCv: 'Download CV',
     ctaGithub: 'GitHub',
@@ -28,7 +28,7 @@ export const hero = {
     eyebrow: 'مهندس ذكاء اصطناعي · القاهرة، مصر',
     titleA: 'أبني وكلاء ذكاء اصطناعي',
     titleB: 'والبرمجيات الإنتاجية التي تعمل حولهم.',
-    sub: 'طالب سنة نهائية في علوم البيانات بجامعة حلوان الأهلية. أنظمة متعددة الوكلاء، منتجات متكاملة، وتعلم آلي بنتائج مقاسة بصدق.',
+    sub: 'طالب سنة نهائية بكلية الحاسبات والمعلومات، جامعة حلوان الأهلية. أنظمة متعددة الوكلاء، منتجات متكاملة، وتعلم آلي بنتائج مقاسة بصدق.',
     ctaWork: 'شاهد أعمالي',
     ctaCv: 'حمّل السيرة الذاتية',
     ctaGithub: 'جيت هاب',
@@ -55,7 +55,7 @@ export const agents: AgentCard[] = [
     image: '/assets/projects/basira.svg',
     name: 'Basira',
     nameAr: 'بصيرة',
-    badge: { en: 'Graduation project', ar: 'مشروع التخرج' },
+    badge: { en: 'Flagship project', ar: 'المشروع الرئيسي' },
     repo: 'https://github.com/Ibrahim-Al-Jid/Basira',
     tagline: {
       en: 'Multi-agent security review for web projects',
@@ -94,7 +94,6 @@ export const agents: AgentCard[] = [
     stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'React', 'Docker'],
     metrics: [
       { value: 8, suffix: '', label: { en: 'database migrations in the schema', ar: 'ترحيلات قاعدة بيانات في المخطط' } },
-      { value: 20, suffix: '', label: { en: 'reference tasks in the eval suite', ar: 'مهمة مرجعية في حزمة التقييم' } },
     ],
   },
   {
@@ -250,7 +249,7 @@ export const journey: { year: { en: string; ar: string }; title: { en: string; a
   {
     year: { en: '2023', ar: '2023' },
     title: { en: 'Started at Helwan National University', ar: 'البداية في جامعة حلوان الأهلية' },
-    text: { en: 'B.Sc. in Data Science, Faculty of Computer Science and Information Technology.', ar: 'بكالوريوس علوم البيانات، كلية علوم الحاسب وتكنولوجيا المعلومات.' },
+    text: { en: 'Started at the Faculty of Computers and Information.', ar: 'بدأت الدراسة بكلية الحاسبات والمعلومات.' },
   },
   // ⟦PENDING: ITI entry, status and track⟧
   {
@@ -260,7 +259,7 @@ export const journey: { year: { en: string; ar: string }; title: { en: string; a
   },
   {
     year: { en: '2026', ar: '2026' },
-    title: { en: 'Basira, graduation project', ar: 'بصيرة، مشروع التخرج' },
+    title: { en: 'Basira, multi-agent security review', ar: 'بصيرة، مراجعة أمنية متعددة الوكلاء' },
     text: { en: 'Multi-agent security review of web projects, measured honestly on real vulnerable targets.', ar: 'مراجعة أمنية متعددة الوكلاء لمشاريع الويب، مقاسة بصدق على أهداف حقيقية معرضة للثغرات.' },
   },
   {
@@ -282,7 +281,7 @@ export const ui = {
       contact: { eyebrow: 'Contact', title: 'Let us build something honest', sub: 'Open to internships, junior roles and collaborations. Fastest reply by email.' },
     },
     aboutParas: [
-      'I am Ibrahim Hamdy, a final-year Data Science student at the Faculty of Computer Science and Information Technology, Helwan National University, graduating 2027.',
+      'I am Ibrahim Hamdy, a final-year student at the Faculty of Computers and Information, Helwan National University, graduating 2027.',
       'I design systems where LLMs are software components, not chat boxes: agents that plan, call tools, keep state, and get checked by tests and review gates before anything ships. My work covers the whole product: orchestration, the API behind it, the database schema, the client, and the Docker setup that runs it.',
       'I care about architecture that is documented, tested, and honest about what is finished.',
     ],
@@ -313,7 +312,7 @@ export const ui = {
       contact: { eyebrow: 'تواصل', title: 'لنبنِ شيئًا صادقًا', sub: 'متاح للتدريب والوظائف المبتدئة والتعاون. أسرع رد عبر البريد.' },
     },
     aboutParas: [
-      'أنا إبراهيم حمدي، طالب في السنة النهائية ببرنامج علوم البيانات، كلية علوم الحاسب وتكنولوجيا المعلومات، جامعة حلوان الأهلية، تخرج 2027.',
+      'أنا إبراهيم حمدي، طالب في السنة النهائية بكلية الحاسبات والمعلومات، جامعة حلوان الأهلية، تخرج 2027.',
       'أصمم أنظمة تكون فيها النماذج اللغوية مكونات برمجية لا صناديق محادثة: وكلاء يخططون ويستدعون الأدوات ويحتفظون بالحالة وتفحصهم الاختبارات وبوابات المراجعة قبل شحن أي شيء. يغطي عملي المنتج كاملًا: التنسيق والواجهة البرمجية ومخطط قاعدة البيانات وتطبيق العميل وإعداد Docker الذي يشغله.',
       'أهتم بمعمارية موثقة ومختبرة وصادقة بشأن ما اكتمل فعلًا.',
     ],

@@ -31,8 +31,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'React', 'Docker'],
     sections: [
       { heading: H.problem, body: {
-        en: 'My graduation project. Web security tools tend to be either shallow linters or expensive enterprise scanners. I wanted to know: can a team of LLM agents reviewing code like human reviewers actually find real vulnerabilities, and can we measure that honestly instead of claiming it?',
-        ar: 'مشروع تخرجي. أدوات أمان الويب إما فاحصات سطحية أو ماسحات مؤسسية باهظة. أردت أن أعرف: هل يستطيع فريق من وكلاء الذكاء الاصطناعي يراجع الكود كمراجعين بشريين أن يجد ثغرات حقيقية، وهل يمكن قياس ذلك بصدق بدلًا من ادعائه؟',
+        en: 'My largest project. Web security tools tend to be either shallow linters or expensive enterprise scanners. I wanted to know: can a team of LLM agents reviewing code like human reviewers actually find real vulnerabilities, and can we measure that honestly instead of claiming it?',
+        ar: 'مشروعي الأكبر. أدوات أمان الويب إما فاحصات سطحية أو ماسحات مؤسسية باهظة. أردت أن أعرف: هل يستطيع فريق من وكلاء الذكاء الاصطناعي يراجع الكود كمراجعين بشريين أن يجد ثغرات حقيقية، وهل يمكن قياس ذلك بصدق بدلًا من ادعائه؟',
       }},
       { heading: H.role, body: {
         en: 'Solo project: architecture, the five-agent LangGraph pipeline, the 114-check defensive catalog, the bilingual report system, the evaluation harness, and all of the testing.',
