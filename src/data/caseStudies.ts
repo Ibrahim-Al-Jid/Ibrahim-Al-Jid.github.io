@@ -35,16 +35,16 @@ export const caseStudies: CaseStudy[] = [
         ar: 'مشروع تخرجي. أدوات أمان الويب إما فاحصات سطحية أو ماسحات مؤسسية باهظة. أردت أن أعرف: هل يستطيع فريق من وكلاء الذكاء الاصطناعي يراجع الكود كمراجعين بشريين أن يجد ثغرات حقيقية، وهل يمكن قياس ذلك بصدق بدلًا من ادعائه؟',
       }},
       { heading: H.role, body: {
-        en: 'Solo project: architecture, the five-agent LangGraph pipeline, the 100 defensive checks, the bilingual report system, the evaluation harness, and all of the testing.',
-        ar: 'مشروع فردي: المعمارية، وخط خمسة وكلاء LangGraph، و100 فحص دفاعي، ونظام التقارير ثنائي اللغة، وحزمة التقييم، وكل الاختبارات.',
+        en: 'Solo project: architecture, the five-agent LangGraph pipeline, the 114-check defensive catalog, the bilingual report system, the evaluation harness, and all of the testing.',
+        ar: 'مشروع فردي: المعمارية، وخط خمسة وكلاء LangGraph، وكتالوج 114 فحصًا دفاعيًا، ونظام التقارير ثنائي اللغة، وحزمة التقييم، وكل الاختبارات.',
       }},
       { heading: H.hard, body: {
-        en: 'Honesty. Static checks alone found 0 of 13 vulnerable DVWA modules. Instead of hiding that, I built a pinned, checksum-verified evaluation harness and published the real numbers: one agent with no tools reaches 61.5% (8/13), at zero cost on free models. The gap is now the roadmap: real coverage growth means code-level source analysis, not more header checks.',
+        en: 'Honesty. Static checks alone found 0 of 13 vulnerable DVWA files, and 8 of 13 after I added source-code checks, which the repo labels a development score. One agent with no tools also reaches 8 of 13 but flags 5 of 13 clean files. I published those numbers with the caveats instead of rounding them up. No real-world data exists yet to measure general accuracy.',
         ar: 'الصدق. الفحوص الثابتة وحدها لم تجد أيًا من 13 وحدة معرضة للثغرات في DVWA. بدلًا من إخفاء ذلك، بنيت حزمة تقييم مثبتة ومتحققًا منها بالبصمات ونشرت الأرقام الحقيقية: وكيل واحد بلا أدوات يصل إلى 61.5% (8 من 13) بتكلفة صفر على نماذج مجانية. هذه الفجوة أصبحت خارطة الطريق: النمو الحقيقي للتغطية يعني تحليل الكود المصدري نفسه لا مزيدًا من فحوص الترويسات.',
       }},
       { heading: H.result, body: {
-        en: 'A working product: provider-agnostic LLM settings (OpenRouter, OpenAI, Anthropic, Google), Arabic and English reports as PDF/JSON/HTML/SARIF, a live scan UI, deterministic fallback when the provider is down, 256 automated tests, and a demo runbook for presenting it live.',
-        ar: 'منتج يعمل: إعدادات مستقلة عن مزود النماذج (OpenRouter وOpenAI وAnthropic وGoogle)، تقارير عربية وإنجليزية بصيغ PDF/JSON/HTML/SARIF، واجهة فحص حية، بديل حتمي عند تعطل المزود، 256 اختبارًا آليًا، ودليل عرض لتقديمه مباشرة.',
+        en: 'A working product: provider-agnostic LLM settings (OpenRouter, OpenAI, Anthropic, Google), Arabic and English reports as HTML, JSON and PDF, a live scan UI, local analysis when the model provider is down, and 617 backend tests passed in a local run on 28 November 2026 (24 skipped). The Docker path was not run in that environment.',
+        ar: 'منتج يعمل: إعدادات مستقلة عن مزود النماذج (OpenRouter وOpenAI وAnthropic وGoogle)، تقارير عربية وإنجليزية بصيغ HTML وJSON وPDF، واجهة فحص حية، تحليل محلي عند تعطل مزود النماذج، و617 اختبارًا خلفيًا نجح في تشغيل محلي بتاريخ 28 نوفمبر 2026 (24 متخطى). لم يُشغَّل مسار Docker في تلك البيئة.',
       }},
       { heading: H.next, body: {
         en: 'Expanding vulnerability coverage with code-level source analysis checks, and a step-by-step presentation mode for the live demo.',
@@ -65,16 +65,16 @@ export const caseStudies: CaseStudy[] = [
         ar: 'هل تستطيع شركة من وكلاء الذكاء الاصطناعي أخذ فكرة واحدة فتخططها وتبنيها وتراجعها وتختبرها وتفتح طلب دمج حقيقيًا، ولا يتدخل الإنسان إلا عند زر الدمج؟ معظم عروض الوكلاء تزيف الأجزاء الصعبة: الصلاحيات والميزانيات وبوابات الجودة تعيش في النصوص حيث يمكن تجاوزها بالكلام.',
       }},
       { heading: H.role, body: {
-        en: 'Solo project: the event-sourced engine, the role-based agents wired to real LLMs, the FastAPI backend with WebSocket events, the live 3D office UI, and the CI that keeps it all honest.',
-        ar: 'مشروع فردي: المحرك القائم على الأحداث، والوكلاء بأدوارهم الموصولون بنماذج لغوية حقيقية، وخادم FastAPI بأحداث WebSocket، وواجهة المكتب الثلاثية الأبعاد الحية، وCI الذي يحافظ على صدق كل ذلك.',
+        en: 'Solo project: the event-sourced engine, the role-based agents, the FastAPI backend with WebSocket events, the live 3D office UI, and the CI.',
+        ar: 'مشروع فردي: المحرك القائم على الأحداث، والوكلاء بأدوارهم، وخادم FastAPI بأحداث WebSocket، وواجهة المكتب الثلاثية الأبعاد الحية، وCI.',
       }},
       { heading: H.hard, body: {
-        en: 'Rules in code. Permissions, spending budgets and review gates are enforced by the system itself; an agent literally cannot merge its own work. The LLM writes task titles and review notes, but the QA gate is deterministic: a model never gets to declare "tests passed". And when the model provider fails or the key is missing, the loop falls back to deterministic workers instead of breaking.',
+        en: 'Rules in code. Permissions, spending budgets and review gates are enforced by the system itself; an agent literally cannot merge its own work. The LLM writes task titles and review notes, but the QA gate is deterministic: a model never gets to declare "tests passed". The model integration has a deterministic fallback so the loop does not break when the provider fails or the key is missing.',
         ar: 'القواعد في الكود. الصلاحيات وميزانيات الإنفاق وبوابات المراجعة يفرضها النظام نفسه؛ الوكيل لا يستطيع حرفيًا دمج عمله بنفسه. النموذج يكتب عناوين المهام وملاحظات المراجعة، لكن بوابة الجودة حتمية: لا يحق لنموذج أبدًا إعلان "الاختبارات نجحت". وعند فشل المزود أو غياب المفتاح، يعود النظام للوكلاء الحتميين بدلًا من أن يتعطل.',
       }},
       { heading: H.result, body: {
-        en: 'A full workday scenario runs end to end against real git and a real database: 212 CI tests across 5 jobs, 8 database migrations, a 20-task eval suite, bilingual PDF/JSON reports generated server-side with correct Arabic shaping, and a 3D office you can walk through with WASD.',
-        ar: 'سيناريو يوم عمل كامل يعمل من البداية للنهاية على git حقيقي وقاعدة بيانات حقيقية: 212 اختبار CI عبر 5 مهام، 8 ترحيلات قاعدة بيانات، حزمة تقييم من 20 مهمة، تقارير PDF/JSON ثنائية اللغة تُولد على الخادم بتشكيل عربي سليم، ومكتب ثلاثي الأبعاد يمكن التجول فيه بمفاتيح WASD.',
+        en: 'A full workday scenario runs end to end against real git and a real database: 8 database migrations, bilingual PDF/JSON reports generated server-side with correct Arabic shaping, and a 3D office you can walk through with WASD. The live OpenRouter model call has not been verified; the integration is tested with a fake transport.',
+        ar: 'سيناريو يوم عمل كامل يعمل من البداية للنهاية على git حقيقي وقاعدة بيانات حقيقية: 8 ترحيلات قاعدة بيانات، تقارير PDF/JSON ثنائية اللغة تُولد على الخادم بتشكيل عربي سليم، ومكتب ثلاثي الأبعاد يمكن التجول فيه بمفاتيح WASD. لم يُتحقق من نداء حي لنموذج OpenRouter؛ التكامل مختبر بنقل وهمي.',
       }},
       { heading: H.next, body: {
         en: 'The LLM writes the service code itself, guarded by the deterministic test gate.',
