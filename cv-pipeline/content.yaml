@@ -14,15 +14,15 @@ identity:
   # phone omitted (ASSUMPTION: not published without his explicit yes)
 
 education:
-  degree: B.Sc. in Data Science
-  faculty: Faculty of Computer Science and Information Technology
+  degree: Final-year student
+  faculty: Faculty of Computers and Information
   university: Helwan National University (HNU)
   years: Expected 2027
-  gpa: GPA 3.0 / 4.0 (Very Good)
+  gpa: GPA 3.0 (Very Good)
 
 languages:
   - Arabic (native)
-  - English (professional working proficiency)  # ASSUMPTION: level, adjustable
+  - English
 
 skills:
   languages: Python, TypeScript/JavaScript, SQL (PostgreSQL, Oracle, T-SQL), PL/pgSQL
@@ -35,19 +35,19 @@ skills:
 
 projects:
   basira:
-    name: Basira, multi-agent security review (graduation project)
+    name: Basira, multi-agent security review (flagship project)
     link: github.com/Ibrahim-Al-Jid/Basira
     stack: Python, LangGraph, FastAPI, PostgreSQL, React
     bullets:
-      - Five-agent LangGraph pipeline running 100 defensive checks across 75 vulnerability subdomains; bilingual AR/EN reports as PDF, JSON, HTML and SARIF; provider-agnostic LLM settings (OpenRouter, OpenAI, Anthropic, Google) with encrypted keys and deterministic fallback
-      - "Measured honestly on DVWA: static checks alone find 0/13 vulnerable modules; one agent with no tools finds 8/13 (61.5%) at zero cost on free models; 256 automated tests"
+      - Five-agent LangGraph pipeline with a 114-check defensive catalog (44 of 75 documented vulnerability subdomains covered); six input types; bilingual AR/EN reports as HTML, JSON and PDF; optional model enrichment with local fallback
+      - "Measured on a 13-file DVWA sample (development score): static checks 0/13 before source-code checks and 8/13 after; one agent with no tools 8/13 but flags 5/13 clean files; 617 backend tests passed locally (28 Nov 2026)"
   warsha:
     name: Warsha, AI software company simulation
     link: ""  # private repo
     stack: Python, FastAPI, LangGraph, PostgreSQL, React, Docker
     bullets:
       - Role-based agents (CEO, engineers, reviewers, QA) take one idea to a tested pull request; permissions, budgets and review gates enforced in code, never in prompts; QA/test gates stay deterministic so a model can never declare "tests passed"
-      - Real LLMs via OpenRouter free models with deterministic fallback; event-sourced engine, live 3D office UI, server-side bilingual PDF/JSON reports; 212 CI tests across 5 jobs
+      - Event-sourced engine, live 3D office UI, server-side bilingual PDF/JSON reports; OpenRouter free-model integration tested with a fake transport (live call not yet verified) and a deterministic fallback
   fraud:
     name: Credit Card Fraud Detection
     link: github.com/Ibrahim-Al-Jid/credit-card-fraud-detection
@@ -127,6 +127,18 @@ projects:
     stack: FastAPI, React, Pandas
     bullets:
       - Chat-with-your-CSV analyst where every number must come from a real Pandas tool result, never invented
+  mcp:
+    name: mcp-trace-guard, anomaly detection on MCP tool-call traces
+    link: github.com/Ibrahim-Al-Jid/mcp-trace-guard
+    stack: Python
+    bullets:
+      - Sandbox that records what MCP servers do, plus three detectors evaluated on held-out servers; all attack data is synthetic and the repo says so
+  receipts:
+    name: Arabic-English receipt field extraction
+    link: github.com/Ibrahim-Al-Jid/receipt-extract-ar
+    stack: Python, Tesseract
+    bullets:
+      - "Trained line tagger on real CORU receipt crops: line-role accuracy 0.642 vs 0.433 for rules; confidence calibration cut ECE 0.456 to 0.255; OCR is the bottleneck"
   dbs:
     name: Database engineering (Oracle, SQL Server, T-SQL)
     link: github.com/Ibrahim-Al-Jid/oracle-university-database
@@ -136,27 +148,27 @@ projects:
 
 variants:
   master:
-    headline: AI Engineer & Data Scientist
-    summary: Final-year Data Science student who builds multi-agent AI systems and the production software around them. Ships tested, documented, bilingual (EN/AR) software with honest, quantified evaluation.
+    headline: AI Engineer
+    summary: Final-year student who builds multi-agent AI systems and the production software around them. Ships tested, documented, bilingual (EN/AR) software with honest, quantified evaluation.
     skills_order: [languages, ai_agents, data_ml, web, infra, bi, fundamentals]
-    projects: [basira, warsha, mlhub, fraud, trendora]
+    projects: [basira, warsha, mlhub, mcp, trendora]
   front-end:
     headline: Front-End Engineer
-    summary: Final-year Data Science student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
+    summary: Final-year student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
     skills_order: [web, languages, infra, ai_agents, data_ml, bi]
     projects: [trendora, campus, san3a, voltex, basira]
   data-analysis:
     headline: Data Analyst
-    summary: "Final-year Data Science student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results."
+    summary: "Final-year student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results."
     skills_order: [data_ml, bi, languages, fundamentals, web, infra]
     projects: [mlhub, powerbi, covid, datagent, deposit, churn]
   ml-ai-engineer:
     headline: ML / AI Engineer
-    summary: "Final-year Data Science student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Graduation project: a multi-agent security reviewer evaluated on real vulnerable targets."
+    summary: "Final-year student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Flagship project: a multi-agent security reviewer evaluated on real vulnerable targets."
     skills_order: [ai_agents, data_ml, languages, infra, web, fundamentals]
-    projects: [basira, warsha, fraud, drybean, churn]
+    projects: [basira, warsha, mcp, receipts, fraud]
   backend-fullstack:
     headline: Backend / Full-Stack Engineer
-    summary: "Final-year Data Science student building tested, documented backends and the products around them: FastAPI, PostgreSQL, Docker, React. Rules in code, CI on every commit."
+    summary: "Final-year student building tested, documented backends and the products around them: FastAPI, PostgreSQL, Docker, React. Rules in code, documented limits."
     skills_order: [web, languages, infra, ai_agents, data_ml, bi]
     projects: [trendora, campus, warsha, basira, voltex]
