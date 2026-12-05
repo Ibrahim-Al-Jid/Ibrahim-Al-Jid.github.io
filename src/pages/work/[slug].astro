@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { caseStudies } from '../../data/caseStudies';
-import { ui } from '../../data/content';
+import { ui, projects, categories } from '../../data/content';
 
 export function getStaticPaths() {
   return caseStudies.map((c) => ({ params: { slug: c.slug } }));
@@ -10,10 +10,19 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const cs = caseStudies.find((c) => c.slug === slug)!;
 const t = ui.en;
+
+// The back link follows the project's own primary discipline; case studies that
+// live under the AI Agents section rather than the projects grid fall back to it.
+const project = projects.find((p) => p.slug === cs.slug);
+const primary = project?.categories[0];
+const primaryLabel = categories.find((c) => c.id === primary)?.en;
+const back = primary && primaryLabel
+  ? { label: primaryLabel, href: `/?cat=${primary}#work` }
+  : { label: t.nav.agents, href: '/#agents' };
 ---
 <Base lang="en" title={`${cs.title} — Ibrahim Hamdy`} description={cs.sections[0].body.en}>
   <article class="max-w-3xl mx-auto px-5 pt-32 pb-20">
-    <a href="/#agents" class="chip hover:border-[var(--color-accent)] transition-colors">← {t.nav.agents}</a>
+    <a href={back.href} class="chip hover:border-[var(--color-accent)] transition-colors">← {back.label}</a>
     <div class="mt-6 flex items-center gap-3">
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">{cs.title}</h1>
       {cs.privateRepo && <span class="chip">Private</span>}
