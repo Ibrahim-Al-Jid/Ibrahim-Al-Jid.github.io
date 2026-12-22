@@ -8,7 +8,7 @@ export const profile = {
   nameAr: 'إبراهيم حمدي',
   email: 'ihamdy1552005@gmail.com',
   github: 'https://github.com/Ibrahim-Al-Jid',
-  linkedin: 'https://www.linkedin.com/in/ibrahim-al-jid1',
+  linkedin: 'https://www.linkedin.com/in/ibrahim-al-jid',
   whatsapp: '', // ⟦PENDING: phone on site yes/no⟧
   avatar: '/assets/avatar.png',
   cvBase: '/cv', // per-track PDFs land here: /cv/ibrahim-hamdy-<track>.pdf ⟦PENDING: tracks⟧
@@ -135,7 +135,9 @@ export type Category =
   | 'machine-learning'
   | 'databases'
   | 'bi'
-  | 'web-backend';
+  | 'web-backend'
+  | 'data-engineering'
+  | 'mobile-games';
 
 export type Project = {
   slug: string;
@@ -157,8 +159,10 @@ export const categories: { id: Category | 'all'; en: string; ar: string }[] = [
   { id: 'data-analysis', en: 'Data Analysis', ar: 'تحليل البيانات' },
   { id: 'machine-learning', en: 'Machine Learning', ar: 'تعلم آلي' },
   { id: 'databases', en: 'Databases', ar: 'قواعد البيانات' },
+  { id: 'data-engineering', en: 'Data Engineering', ar: 'هندسة البيانات' },
   { id: 'bi', en: 'BI / Power BI', ar: 'ذكاء الأعمال' },
   { id: 'web-backend', en: 'Web & Backend', ar: 'الويب والخوادم' },
+  { id: 'mobile-games', en: 'Mobile & Games', ar: 'موبايل وألعاب' },
 ];
 
 export const projects: Project[] = [
@@ -174,6 +178,12 @@ export const projects: Project[] = [
   { slug: 'tracex', image: '/assets/projects/tracex.svg', name: 'TraceX', repo: 'https://github.com/Ibrahim-Al-Jid/tracex', categories: ['security', 'web-backend'],
     oneLiner: { en: 'Evidence-first security review of source code: registered analysers run in a sandbox, and every finding points to the file, line and digest behind it', ar: 'مراجعة أمنية للكود المصدري تقوم على الأدلة: محللات مسجلة تعمل داخل بيئة معزولة، وكل نتيجة تشير إلى الملف والسطر والبصمة التي بُنيت عليها' },
     metric: { en: 'Phases 1 and 2 delivered; 3 and 4 specified', ar: 'المرحلتان 1 و2 مسلّمتان؛ 3 و4 موصوفتان' }, stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Semgrep', 'Docker'] },
+  { slug: 'mashwar', image: '/assets/projects/mashwar.svg', name: 'Mashwar', repo: 'https://github.com/Ibrahim-Al-Jid/mashwar', categories: ['mobile-games'],
+    oneLiner: { en: 'Offline Android delivery game set in Cairo: motorcycle, tuk-tuk and microbus through the districts, with the metro, traffic, fares and weather. No server, no account, no permissions', ar: 'لعبة توصيل أندرويد أوفلاين في القاهرة: موتوسيكل وتوك توك وميكروباص بين الأحياء، مع المترو والمرور والأجرة والطقس. بلا سيرفر ولا حساب ولا صلاحيات' },
+    metric: { en: 'Phases 1 to 6 closed at v0.6.0; 135 test files', ar: 'المراحل 1 إلى 6 مقفولة عند v0.6.0؛ 135 ملف اختبار' }, stack: ['Godot', 'GDScript'] },
+  { slug: 'nile-delta-flights', image: '/assets/projects/nile-delta-flights.svg', name: 'Nile Delta Flights', repo: 'https://github.com/Ibrahim-Al-Jid/nile-delta-flights', categories: ['data-engineering'],
+    oneLiner: { en: 'Live aircraft traffic over Cairo and the Nile Delta: NiFi polls OpenSky every five minutes, Kafka carries one JSON message per aircraft, and Spark prints per-window counts with average altitude and velocity', ar: 'حركة الطائرات فوق القاهرة والدلتا: NiFi يسأل OpenSky كل خمس دقائق، وKafka يحمل رسالة JSON لكل طائرة، وSpark يطبع كل نافذة عدد الطائرات ومتوسط الارتفاع والسرعة' },
+    metric: { en: '5-minute windows; 14 filter tests over a saved real response', ar: 'نوافذ خمس دقائق؛ 14 اختبار فلترة على استجابة حقيقية محفوظة' }, stack: ['NiFi', 'Kafka', 'Spark', 'PySpark'] },
   { slug: 'ml-portfolio', image: '/assets/projects/ml-portfolio.webp', name: 'Machine Learning Portfolio', repo: 'https://github.com/Ibrahim-Al-Jid/Machine-Learning-Portfolio', categories: ['machine-learning'], featured: true,
     oneLiner: { en: 'Hub for 10 end-to-end ML projects with honest evaluation: no leakage, baselines, confidence intervals', ar: 'بوابة لعشرة مشاريع تعلم آلي متكاملة بتقييم صادق: بلا تسريب، مع خطوط أساس وفواصل ثقة' },
     metric: { en: '7 problem types', ar: '7 أنواع مسائل' }, stack: ['Python', 'scikit-learn', 'LightGBM', 'XGBoost'] },
