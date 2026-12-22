@@ -24,6 +24,14 @@ languages:
   - Arabic (native)
   - English
 
+certifications:
+  - name: Machine Learning Engineer
+    issuer: NTI
+    dates: Sep 2025 - Jan 2026
+  - name: Business Intelligence Developer
+    issuer: ITI
+    dates: Jul 2025 - Oct 2025
+
 skills:
   languages: Python, TypeScript/JavaScript, GDScript, SQL (PostgreSQL, Oracle, T-SQL), PL/pgSQL
   ai_agents: LangGraph, multi-agent orchestration, LLM tool use, RAG (pgvector), OpenRouter
@@ -41,7 +49,7 @@ projects:
     link: github.com/Ibrahim-Al-Jid/tracex
     stack: Python, FastAPI, PostgreSQL, React, Semgrep, Docker
     bullets:
-      - "78 capabilities over 50 weaknesses, running 7 pinned analysers (Semgrep, OSV-Scanner, Gitleaks, Trivy and in-house flow and packaging checks) inside a sandbox with no network"
+      - "78 capabilities over 50 weaknesses, running 7 pinned analysers (Semgrep, OSV-Scanner, Gitleaks, Trivy and in-house checks) inside a sandbox with no network"
       - "Every finding cites a file, line and digest in the pinned snapshot, and every run publishes a coverage record naming what was not read and why; 60 API operations, 27 mutating, an authorization matrix tested route by route"
       - Phases 1 and 2 delivered; phases 3 and 4 specified in the blueprint and recorded as not built
   basira:
@@ -57,7 +65,7 @@ projects:
     stack: Python, FastAPI, LangGraph, PostgreSQL, React, Docker
     bullets:
       - Role-based agents (CEO, engineers, reviewers, QA) take one idea to a tested pull request; permissions, budgets and review gates enforced in code, never in prompts; QA/test gates stay deterministic so a model can never declare "tests passed"
-      - Event-sourced engine, live 3D office UI, server-side bilingual PDF/JSON reports; OpenRouter free-model integration tested with a fake transport (live call not yet verified) and a deterministic fallback
+      - Event-sourced engine, live 3D office UI, bilingual PDF/JSON reports; the model integration is tested with a fake transport (live call not yet verified) with a deterministic fallback
   fraud:
     name: Credit Card Fraud Detection
     link: github.com/Ibrahim-Al-Jid/credit-card-fraud-detection
@@ -176,7 +184,7 @@ variants:
     headline: AI Engineer
     summary: "Final-year student who builds AI systems and the production software around them: security review, multi-agent systems, full-stack products and streaming data. Ships tested, documented, bilingual (EN/AR) work with honest evaluation."
     skills_order: [languages, ai_agents, data_ml, web, infra, security, bi]
-    projects: [tracex, basira, targo, mlhub, mcp]
+    projects: [tracex, basira, targo, mlhub]
   front-end:
     headline: Front-End Engineer
     summary: Final-year student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
@@ -191,7 +199,7 @@ variants:
     headline: ML / AI Engineer
     summary: "Final-year student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Flagship work: an evidence-first security reviewer with pinned analysers, and a multi-agent reviewer tested on real vulnerable targets."
     skills_order: [ai_agents, data_ml, security, languages, infra, web]
-    projects: [tracex, basira, warsha, mcp, fraud]
+    projects: [tracex, basira, warsha, fraud]
   backend-fullstack:
     headline: Backend / Full-Stack Engineer
     summary: "Final-year student building tested, documented backends and the products around them: FastAPI, Express, PostgreSQL, Docker, React. Rules in code, documented limits."

@@ -12,22 +12,25 @@
   .contact { font-size: 8.4pt; color: #4a5568; margin-top: 1.6mm; }
   .contact span + span::before { content: " · "; color: #a0aec0; }
   h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: 1.2px; color: #0b76b7;
-       border-bottom: 0.6pt solid #cbd5e0; padding-bottom: 1mm; margin: 3.6mm 0 1.8mm; }
+       border-bottom: 0.6pt solid #cbd5e0; padding-bottom: 1mm; margin: 3.0mm 0 1.5mm; }
   .summary { color: #2d3748; }
   .skill-row { display: flex; margin-bottom: 0.9mm; }
   .skill-k { font-weight: 600; width: 34mm; flex: none; color: #2d3748; }
   .skill-v { color: #2d3748; }
-  .proj { margin-bottom: 2.2mm; }
+  .proj { margin-bottom: 1.9mm; }
   .proj-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 4mm; }
   .proj-name { font-weight: 700; font-size: 9.8pt; }
   .proj-stack { font-size: 8.2pt; color: #718096; }
   .proj-link { font-size: 8.2pt; color: #0b76b7; }
   ul { margin: 0.8mm 0 0 4mm; }
-  li { margin-bottom: 0.6mm; color: #2d3748; }
+  li { margin-bottom: 0.5mm; color: #2d3748; }
   li::marker { color: #0b76b7; }
   .edu { display: flex; justify-content: space-between; align-items: baseline; }
   .edu-name { font-weight: 700; }
   .muted { color: #4a5568; }
+  .cert { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6mm; }
+  .cert-name { font-weight: 600; }
+  .cert-meta { color: #4a5568; font-size: 8.8pt; }
   .small { font-size: 8.4pt; color: #718096; }
 </style>
 </head>
@@ -71,6 +74,13 @@
     </div>
     <div class="muted">{{ edu.years }}</div>
   </div>
+
+  {% if certs %}
+  <h2>Certifications</h2>
+  {% for c in certs %}
+  <div class="cert"><span class="cert-name">{{ c.name }}</span><span class="cert-meta">{{ c.issuer }} &middot; {{ c.dates }}</span></div>
+  {% endfor %}
+  {% endif %}
 
   <h2>Languages</h2>
   <p class="muted">{{ languages | join(' · ') }}</p>

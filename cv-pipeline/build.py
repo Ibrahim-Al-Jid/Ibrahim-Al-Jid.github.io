@@ -42,6 +42,7 @@ def main() -> int:
             projects=data["projects"],
             edu=data["education"],
             languages=data["languages"],
+            certs=data.get("certifications", []),
         )
         html_path = OUT / f"ibrahim-hamdy-{name}.html"
         pdf_path = OUT / f"ibrahim-hamdy-{name}.pdf"
