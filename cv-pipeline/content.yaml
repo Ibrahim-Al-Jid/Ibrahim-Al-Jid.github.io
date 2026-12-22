@@ -25,15 +25,25 @@ languages:
   - English
 
 skills:
-  languages: Python, TypeScript/JavaScript, SQL (PostgreSQL, Oracle, T-SQL), PL/pgSQL
+  languages: Python, TypeScript/JavaScript, GDScript, SQL (PostgreSQL, Oracle, T-SQL), PL/pgSQL
   ai_agents: LangGraph, multi-agent orchestration, LLM tool use, RAG (pgvector), OpenRouter
-  data_ml: pandas, NumPy, scikit-learn, LightGBM, XGBoost, SHAP, lifelines, Jupyter
+  data_ml: pandas, NumPy, scikit-learn, LightGBM, XGBoost, SHAP, lifelines, PyTorch, Jupyter
+  data_eng: Kafka, Spark Structured Streaming, Apache NiFi, API ingestion, windowed aggregation
   web: FastAPI, React, Vite, Node.js/Express, Prisma, Tailwind, React Native/Expo
   infra: Docker, nginx, GitHub Actions, Redis
+  security: Semgrep, OSV-Scanner, Gitleaks, Trivy, sandboxed analysis, CWE and OWASP ASVS coverage
   bi: Power BI (DAX)
   fundamentals: Statistics, evaluation design, database design, RBAC/MLS security, networks
 
 projects:
+  tracex:
+    name: TraceX, evidence-first security review (team project)
+    link: github.com/Ibrahim-Al-Jid/tracex
+    stack: Python, FastAPI, PostgreSQL, React, Semgrep, Docker
+    bullets:
+      - "78 capabilities over 50 weaknesses, running 7 pinned analysers (Semgrep, OSV-Scanner, Gitleaks, Trivy and in-house flow and packaging checks) inside a sandbox with no network"
+      - "Every finding cites a file, line and digest in the pinned snapshot, and every run publishes a coverage record naming what was not read and why; 60 API operations, 27 mutating, an authorization matrix tested route by route"
+      - Phases 1 and 2 delivered; phases 3 and 4 specified in the blueprint and recorded as not built
   basira:
     name: Basira, multi-agent security review (flagship project)
     link: github.com/Ibrahim-Al-Jid/Basira
@@ -103,12 +113,27 @@ projects:
     stack: React, TypeScript
     bullets:
       - Buyer storefront and artisan portal for a handmade-crafts marketplace
-  voltex:
-    name: Voltex, field-sales platform (private)
+  targo:
+    name: Targo, field-sales workspace (private)
     link: ""
-    stack: React Native/Expo, Express, PostgreSQL
+    stack: Expo / React Native, React, Express, Prisma, PostgreSQL
     bullets:
-      - "Two mobile apps and a supervisor dashboard over one shared API: sales, inventory, attendance, performance"
+      - "Promoter and supervisor mobile apps, a supervisor web app and an Arabic owner console over one API: enrollment, branches and targets, traceable stock, location-aware attendance with shelf photos, performance reviews, PDF and Excel reports"
+      - "132 API test files in CI, 284 promoter and 264 supervisor-mobile unit tests, Docker stack smoke test on 3 December 2026, offline queues with server-side reconciliation"
+  mashwar:
+    name: Mashwar, offline Cairo delivery game
+    link: github.com/Ibrahim-Al-Jid/mashwar
+    stack: Godot 4.7.2, GDScript
+    bullets:
+      - "Motorcycle, tuk-tuk and microbus through Cairo districts, with the metro, a clock, traffic, fares, night and weather; the APK requests no permissions and makes no network calls"
+      - "Phases 1 to 6 closed at v0.6.0 with a headless suite of 135 test files; phases 7 to 10 (audio, onboarding and accessibility, the phone, release) recorded per item"
+  flights:
+    name: Nile Delta flight streaming pipeline
+    link: github.com/Ibrahim-Al-Jid/nile-delta-flights
+    stack: Apache NiFi, Kafka, Spark Structured Streaming, PySpark
+    bullets:
+      - "NiFi polls the OpenSky Network states endpoint every five minutes for a fixed bounding box over Cairo and the Nile Delta, keeps the airborne records and publishes one JSON message per aircraft to Kafka"
+      - "Spark Structured Streaming parses each message with an explicit schema and prints, per five-minute window and origin country, aircraft count with average altitude and velocity; a saved real response drives an offline demo and 14 filter tests cover the rules"
   powerbi:
     name: Power BI Analytics Portfolio
     link: github.com/Ibrahim-Al-Jid/power-bi-analytics-portfolio
@@ -132,7 +157,7 @@ projects:
     link: github.com/Ibrahim-Al-Jid/mcp-trace-guard
     stack: Python
     bullets:
-      - Sandbox that records what MCP servers do, plus three detectors evaluated on held-out servers; all attack data is synthetic and the repo says so
+      - Sandbox that records what MCP servers do, with three detectors evaluated on held-out servers; all attack data is synthetic and labeled
   receipts:
     name: Arabic-English receipt field extraction
     link: github.com/Ibrahim-Al-Jid/receipt-extract-ar
@@ -149,26 +174,26 @@ projects:
 variants:
   master:
     headline: AI Engineer
-    summary: Final-year student who builds multi-agent AI systems and the production software around them. Ships tested, documented, bilingual (EN/AR) software with honest, quantified evaluation.
-    skills_order: [languages, ai_agents, data_ml, web, infra, bi, fundamentals]
-    projects: [basira, warsha, mlhub, mcp, trendora]
+    summary: "Final-year student who builds AI systems and the production software around them: security review, multi-agent systems, full-stack products and streaming data. Ships tested, documented, bilingual (EN/AR) work with honest evaluation."
+    skills_order: [languages, ai_agents, data_ml, web, infra, security, bi]
+    projects: [tracex, basira, targo, mlhub, mcp]
   front-end:
     headline: Front-End Engineer
     summary: Final-year student building fast, bilingual (EN/AR, full RTL) web apps in React and TypeScript, with the APIs behind them. Cares about tested, documented, production-grade UI.
     skills_order: [web, languages, infra, ai_agents, data_ml, bi]
-    projects: [trendora, campus, san3a, voltex, basira]
+    projects: [targo, trendora, campus, san3a, basira]
   data-analysis:
     headline: Data Analyst
-    summary: "Final-year student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results."
-    skills_order: [data_ml, bi, languages, fundamentals, web, infra]
-    projects: [mlhub, powerbi, covid, datagent, deposit, churn]
+    summary: "Final-year student who turns raw data into decisions: leak-free pipelines, honest statistics, and dashboards people actually read. Ten shipped analysis and ML projects with measured results, plus a live streaming pipeline."
+    skills_order: [data_ml, bi, languages, fundamentals, data_eng, web, infra]
+    projects: [mlhub, powerbi, covid, datagent, flights, deposit]
   ml-ai-engineer:
     headline: ML / AI Engineer
-    summary: "Final-year student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Flagship project: a multi-agent security reviewer evaluated on real vulnerable targets."
-    skills_order: [ai_agents, data_ml, languages, infra, web, fundamentals]
-    projects: [basira, warsha, mcp, receipts, fraud]
+    summary: "Final-year student building LLM agent systems with enforced guardrails, and classical ML with honest, measured evaluation. Flagship work: an evidence-first security reviewer with pinned analysers, and a multi-agent reviewer tested on real vulnerable targets."
+    skills_order: [ai_agents, data_ml, security, languages, infra, web]
+    projects: [tracex, basira, warsha, mcp, fraud]
   backend-fullstack:
     headline: Backend / Full-Stack Engineer
-    summary: "Final-year student building tested, documented backends and the products around them: FastAPI, PostgreSQL, Docker, React. Rules in code, documented limits."
-    skills_order: [web, languages, infra, ai_agents, data_ml, bi]
-    projects: [trendora, campus, warsha, basira, voltex]
+    summary: "Final-year student building tested, documented backends and the products around them: FastAPI, Express, PostgreSQL, Docker, React. Rules in code, documented limits."
+    skills_order: [web, languages, infra, ai_agents, data_ml, security]
+    projects: [targo, trendora, campus, san3a, tracex]

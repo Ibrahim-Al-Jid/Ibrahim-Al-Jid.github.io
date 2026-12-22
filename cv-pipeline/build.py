@@ -18,6 +18,8 @@ SKILL_LABELS = {
     "languages": "Languages",
     "ai_agents": "AI & agents",
     "data_ml": "Data & ML",
+    "data_eng": "Data engineering",
+    "security": "Security",
     "web": "Web",
     "infra": "Infrastructure",
     "bi": "BI",
