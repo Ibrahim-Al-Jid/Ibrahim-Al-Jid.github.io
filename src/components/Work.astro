@@ -37,8 +37,8 @@ const href = (slug: string) => (studySlugs.has(slug) ? `${base}/work/${slug}` : 
                     <span class="featured-name">{f.name[lang]}</span>
                     <span class="featured-one" style="display:block">{f.oneLiner[lang]}</span>
                     <span class="featured-stack" style="display:block">{f.stack.join(' · ')}</span>
+                    <span class="featured-metric">{f.metric[lang]}</span>
                   </span>
-                  <span class="featured-metric">{f.metric[lang]}</span>
                 </a>
               ) : (
                 <div class="featured-row">
@@ -50,8 +50,8 @@ const href = (slug: string) => (studySlugs.has(slug) ? `${base}/work/${slug}` : 
                       {f.stack.join(' · ')}
                       {f.privateRepo ? ` — ${s.privateNote}` : ''}
                     </span>
+                    <span class="featured-metric">{f.metric[lang]}</span>
                   </span>
-                  <span class="featured-metric">{f.metric[lang]}</span>
                 </div>
               )}
             </li>

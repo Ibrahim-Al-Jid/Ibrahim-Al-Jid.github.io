@@ -78,7 +78,7 @@ export const featured: Featured[] = [
       en: 'Evidence-first security review of source code: every finding points at the file, line and digest behind it.',
       ar: 'مراجعة أمنية للكود المصدري تقوم على الأدلة: كل نتيجة تشير إلى الملف والسطر والبصمة التي بُنيت عليها.',
     },
-    metric: { en: 'Phases 1 and 2 delivered · 3 and 4 specified', ar: 'المرحلتان 1 و2 مسلّمتان · 3 و4 موصوفتان' },
+    metric: { en: 'Three of four phases built; phase 4 specified, not built', ar: 'ثلاث مراحل من أربع مبنية؛ الرابعة موصوفة ولم تُبنَ' },
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Docker'],
     repo: 'https://github.com/Ibrahim-Al-Jid/tracex',
     caseStudy: false,

@@ -372,7 +372,7 @@ img { max-width: 100%; height: auto; display: block; }
   transition: background 0.2s ease;
 }
 @media (min-width: 900px) {
-  .featured-row { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 16rem); gap: 1rem 1.5rem; }
+  .featured-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem 1.5rem; }
 }
 .featured-row:hover, .featured-row:focus-visible { background: color-mix(in srgb, var(--paper-deep) 60%, transparent); }
 .featured-num { font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); }
@@ -385,14 +385,12 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .featured-one { color: var(--muted); font-size: var(--t-small); margin-top: 0.35rem; max-width: 52ch; }
 .featured-metric {
+  display: block;
   font-family: var(--mono);
   font-size: var(--t-small);
-  color: var(--ink);
-  grid-column: 2;
-  margin-top: 0.35rem;
-}
-@media (min-width: 900px) {
-  .featured-metric { grid-column: auto; margin-top: 0; text-align: end; }
+  color: var(--accent);
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
 }
 .featured-stack { font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); margin-top: 0.5rem; }
 
