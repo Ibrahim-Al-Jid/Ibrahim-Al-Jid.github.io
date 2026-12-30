@@ -17,6 +17,7 @@ import { isolate } from '../lib/bdi';
     {h.titleA}<em>{h.titleEm}</em>{h.titleB}
   </h1>
 
+  <p class="hero-role" set:html={isolate(h.role)} />
   <div class="hero-body">
     <div>
       <p class="lede" set:html={isolate(h.lede)} />

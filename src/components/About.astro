@@ -23,6 +23,16 @@ import { isolate } from '../lib/bdi';
         <div>
           {s.paras.map((p) => <p class="prose">{p}</p>)}
 
+          <ul class="capabilities">
+            {s.capabilities.map((c) => (
+              <li>
+                <a href={c.href}>
+                  <span class="cap-title" set:html={isolate(c.title)} />
+                  <span class="cap-line" set:html={isolate(c.line)} />
+                </a>
+              </li>
+            ))}
+          </ul>
           <ul class="principles">
             {s.principles.map((p, i) => (
               <li>

@@ -655,3 +655,40 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
   .site-header, .progress, .palette-dialog, .preview-pane { display: none !important; }
   body { background: #fff; }
 }
+
+/* ------------------------------------------------- hero role, capabilities */
+.hero-role {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+.capabilities {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.capabilities li { border-bottom: 1px solid var(--rule-soft); }
+.capabilities a {
+  display: grid;
+  gap: 0.3rem 1.5rem;
+  padding: 0.9rem 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 0;
+}
+@media (min-width: 700px) {
+  .capabilities a { grid-template-columns: 13rem minmax(0, 1fr); align-items: baseline; }
+}
+.cap-title { font-weight: 500; }
+.cap-line { color: var(--muted); font-size: var(--t-small); }
+.capabilities a:hover .cap-title { color: var(--accent); }
+.archive-repo {
+  display: inline-block;
+  margin-inline-start: 0.75rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.archive-repo:hover { color: var(--accent); border-color: var(--accent); }

@@ -50,3 +50,27 @@ copyBtn?.addEventListener('click', async () => {
     /* clipboard unavailable: the URL is in the address bar */
   }
 });
+
+// "/" jumps to the archive search from anywhere on the page, the way a search
+// box on a documentation site does. Escape clears the filter and hands the
+// focus back to the page. Neither runs while the reader is typing elsewhere.
+const search = document.getElementById('archive-search') as HTMLInputElement | null;
+if (search) {
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    const typing =
+      !!target &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+    if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+      return;
+    }
+    if (event.key === 'Escape' && document.activeElement === search) {
+      search.value = '';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      search.blur();
+    }
+  });
+}

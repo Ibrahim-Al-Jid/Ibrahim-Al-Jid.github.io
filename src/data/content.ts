@@ -15,6 +15,7 @@ export const profile = {
 export const hero = {
   en: {
     kicker: 'Ibrahim Hamdy · AI engineer · Cairo',
+    role: 'AI engineer building LLM agent systems. Cairo. Graduating 2027, open to internships and junior roles.',
     titleA: 'I build agent systems, then ',
     titleEm: 'measure',
     titleB: ' what they actually do.',
@@ -31,6 +32,7 @@ export const hero = {
   },
   ar: {
     kicker: 'إبراهيم حمدي · مهندس ذكاء اصطناعي · القاهرة',
+    role: 'مهندس ذكاء اصطناعي بيبني أنظمة وكلاء على نماذج اللغة. القاهرة. متخرج 2027، ومتاح لتدريب أو وظيفة junior.',
     titleA: 'أبني أنظمة وكلاء، ثم ',
     titleEm: 'أقيس',
     titleB: ' ما تفعله فعلًا.',
@@ -324,6 +326,28 @@ export const ui = {
         'I build systems where a language model is one component among several: it plans, calls tools, keeps state, and gets checked by tests and review gates before anything ships. That means the orchestration, the API behind it, the schema, the client and the container that runs it.',
         'I would rather publish a flat result than a flattering one. Basira caught eight of the thirteen vulnerable DVWA files with static checks alone; that number is on the site and in the repository, next to the fix plan.',
       ],
+      capabilities: [
+        {
+          title: 'Agent systems',
+          line: 'Multi-agent orchestration with tool use, state and review gates: Basira reviews web projects, TraceX reviews source code.',
+          href: '/work/basira/',
+        },
+        {
+          title: 'Evaluation',
+          line: 'I publish the number next to the baseline: PR-AUC 0.803 and 76% recall at 0.8 precision on 283k real transactions.',
+          href: '/work/fraud/',
+        },
+        {
+          title: 'Data and backends',
+          line: 'FastAPI, PostgreSQL and the pipeline behind it: Margin Radar finds 1,201 products losing money in a real Olist catalog.',
+          href: '/work/margin-radar/',
+        },
+        {
+          title: 'Arabic interfaces',
+          line: 'Right to left treated as a case of its own, not a flipped layout: this site ships both languages from one set of content.',
+          href: '/ar/',
+        },
+      ],
       principles: [
         'Architecture first: a living document and written decisions per project.',
         'Rules in code, not in prompts: permissions, budgets and review gates are enforced by the system.',
@@ -391,6 +415,28 @@ export const ui = {
         'أنا إبراهيم حمدي، طالب سنة أخيرة في علوم البيانات بجامعة حلوان الأهلية في القاهرة، أتخرج في 2027.',
         'أبني أنظمة يكون فيها النموذج اللغوي مكوّنًا بين مكونات: يخطط ويستدعي الأدوات ويحتفظ بالحالة، وتفحصه الاختبارات وبوابات المراجعة قبل شحن أي شيء. هذا يعني التنسيق والواجهة البرمجية والمخطط وتطبيق العميل والحاوية التي تشغّله.',
         'أفضّل نشر نتيجة ضعيفة على نتيجة مجمّلة. بصيرة وجدت 8 من 13 ملفًا معرضًا للثغرات في DVWA بالفحوص الثابتة وحدها؛ والرقم موجود على الموقع وفي المستودع، بجانب خطة الإصلاح.',
+      ],
+      capabilities: [
+        {
+          title: 'أنظمة الوكلاء',
+          line: 'تنسيق متعدد الوكلاء مع استدعاء أدوات وحالة وبوابات مراجعة: بصيرة بتراجع مشاريع ويب، وTraceX بيراجع كود مصدري.',
+          href: '/ar/work/basira/',
+        },
+        {
+          title: 'القياس والتقييم',
+          line: 'بنشر الرقم جنب خط الأساس: PR-AUC 0.803 واستدعاء 76% عند دقة 0.8 على 283 ألف معاملة حقيقية.',
+          href: '/ar/work/fraud/',
+        },
+        {
+          title: 'البيانات والواجهات الخلفية',
+          line: 'FastAPI وPostgreSQL والخط اللي وراهم: Margin Radar بيلاقي 1,201 منتج خاسر في كتالوج أوليست حقيقي.',
+          href: '/ar/work/margin-radar/',
+        },
+        {
+          title: 'واجهات عربية',
+          line: 'الاتجاه من اليمين بيتعامل كحالة لوحدها مش كقلب تخطيط: الموقع ده بيطلع اللغتين من نفس المحتوى.',
+          href: '/',
+        },
       ],
       principles: [
         'المعمارية أولًا: وثيقة حية وقرارات مكتوبة لكل مشروع.',

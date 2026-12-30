@@ -100,6 +100,11 @@ import { isolate } from '../lib/bdi';
                 <span class="archive-one"><Fragment set:html={bdi(p.oneLiner[lang])} /></span>
                 <span class="archive-meta">
                   {p.metric ? <Fragment set:html={bdi(p.metric[lang])} /> : p.stack.slice(0, 2).join(' · ')}
+                  {p.repo && (
+                    <a class="archive-repo" href={p.repo} target="_blank" rel="noopener" aria-label={`${p.name} repository`}>
+                      repo ↗
+                    </a>
+                  )}
                 </span>
               </li>
             );
