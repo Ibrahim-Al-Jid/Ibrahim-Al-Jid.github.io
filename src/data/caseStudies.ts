@@ -40,7 +40,7 @@ export const caseStudies: CaseStudy[] = [
       }},
       { heading: H.hard, body: {
         en: 'Honesty. Static checks alone found 0 of 13 vulnerable DVWA files, and 8 of 13 after I added source-code checks, which the repo labels a development score. One agent with no tools also reaches 8 of 13 but flags 5 of 13 clean files. I published those numbers with the caveats instead of rounding them up. No real-world data exists yet to measure general accuracy.',
-        ar: 'الصدق. الفحوص الثابتة وحدها لم تجد أيًا من 13 وحدة معرضة للثغرات في DVWA. بدلًا من إخفاء ذلك، بنيت حزمة تقييم مثبتة ومتحققًا منها بالبصمات ونشرت الأرقام الحقيقية: وكيل واحد بلا أدوات يصل إلى 61.5% (8 من 13) بتكلفة صفر على نماذج مجانية. هذه الفجوة أصبحت خارطة الطريق: النمو الحقيقي للتغطية يعني تحليل الكود المصدري نفسه لا مزيدًا من فحوص الترويسات.',
+        ar: 'الصدق. الفحوص الثابتة وحدها وجدت 0 من 13 ملفًا معرضًا للثغرات في DVWA، و8 من 13 بعد أن أضفت فحوص الكود المصدري، وهو رقم يصفه المستودع بأنه درجة تطوير. وكيل واحد بلا أدوات يصل أيضًا إلى 8 من 13 لكنه يعلّم 5 من 13 ملفًا سليمًا كمعطوب. نشرت هذه الأرقام مع تحفظاتها بدلًا من تجميلها. ولا توجد بعد بيانات واقعية لقياس الدقة العامة.',
       }},
       { heading: H.result, body: {
         en: 'A working product: provider-agnostic LLM settings (OpenRouter, OpenAI, Anthropic, Google), Arabic and English reports as HTML, JSON and PDF, a live scan UI, local analysis when the model provider is down, and 617 backend tests passed in a local run on 28 November 2026 (24 skipped). The Docker path was not run in that environment.',

@@ -181,7 +181,7 @@ export const projects: Project[] = [
     oneLiner: { en: 'Live aircraft traffic over Cairo and the Nile Delta: NiFi polls OpenSky every five minutes, Kafka carries one JSON message per aircraft, and Spark prints per-window counts with average altitude and velocity', ar: 'حركة الطائرات فوق القاهرة والدلتا: NiFi يسأل OpenSky كل خمس دقائق، وKafka يحمل رسالة JSON لكل طائرة، وSpark يطبع كل نافذة عدد الطائرات ومتوسط الارتفاع والسرعة' },
     metric: { en: '5-minute windows; 14 filter tests over a saved real response', ar: 'نوافذ خمس دقائق؛ 14 اختبار فلترة على استجابة حقيقية محفوظة' }, stack: ['NiFi', 'Kafka', 'Spark', 'PySpark'] },
   { slug: 'ml-portfolio', image: '/assets/projects/ml-portfolio.webp', name: 'Machine Learning Portfolio', repo: 'https://github.com/Ibrahim-Al-Jid/Machine-Learning-Portfolio', categories: ['machine-learning'], featured: true,
-    oneLiner: { en: 'Hub for 10 end-to-end ML projects with honest evaluation: no leakage, baselines, confidence intervals', ar: 'بوابة لعشرة مشاريع تعلم آلي متكاملة بتقييم صادق: بلا تسريب، مع خطوط أساس وفواصل ثقة' },
+    oneLiner: { en: 'Hub for 10 end-to-end ML projects with measured evaluation: no leakage, baselines, confidence intervals', ar: 'بوابة لعشرة مشاريع تعلم آلي متكاملة بتقييم صادق: بلا تسريب، مع خطوط أساس وفواصل ثقة' },
     metric: { en: '7 problem types', ar: '7 أنواع مسائل' }, stack: ['Python', 'scikit-learn', 'LightGBM', 'XGBoost'] },
   { slug: 'fraud', image: '/assets/projects/fraud.webp', name: 'Credit Card Fraud Detection', repo: 'https://github.com/Ibrahim-Al-Jid/credit-card-fraud-detection', categories: ['machine-learning'], featured: true,
     oneLiner: { en: 'Fraud detection on 283k real transactions, 0.17% fraud rate, chronological split', ar: 'كشف احتيال على 283 ألف معاملة حقيقية بنسبة احتيال 0.17% وتقسيم زمني' },
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     metric: { en: 'NDCG@10 0.121 vs 0.079 popularity', ar: 'NDCG@10 0.121 مقابل 0.079 للشائع' }, stack: ['NumPy', 'pandas'] },
   { slug: 'newsgroups', image: '/assets/projects/newsgroups.webp', name: 'Newsgroups Text Classification', repo: 'https://github.com/Ibrahim-Al-Jid/newsgroups-text-classification', categories: ['machine-learning'],
     oneLiner: { en: '20-class NLP with a measured, removed header leak', ar: 'تصنيف نصوص 20 فئة مع قياس تسريب الترويسات وإزالته' },
-    metric: { en: '71.9% honest (86.2% with leak)', ar: '71.9% بصدق (86.2% مع التسريب)' }, stack: ['scikit-learn', 'TF-IDF'] },
+    metric: { en: '71.9% without the leak (86.2% with it)', ar: '71.9% بلا تسريب (86.2% معه)' }, stack: ['scikit-learn', 'TF-IDF'] },
   { slug: 'audi', image: '/assets/projects/audi.webp', name: 'Audi Car Price Prediction', repo: 'https://github.com/Ibrahim-Al-Jid/audi-car-price-prediction', categories: ['machine-learning'],
     oneLiner: { en: 'Used-car prices with 5-fold CV across 5 models', ar: 'أسعار سيارات مستعملة بتحقق خماسي عبر 5 نماذج' },
     metric: { en: 'MAE £1,570 (6.9%)', ar: 'متوسط خطأ 1,570 جنيهًا إسترلينيًا (6.9%)' }, stack: ['scikit-learn'] },
@@ -266,7 +266,7 @@ export const projects: Project[] = [
 export const skills: { group: { en: string; ar: string }; note: { en: string; ar: string } }[] = [
   {
     group: { en: 'Agent systems', ar: 'أنظمة الوكلاء' },
-    note: { en: 'LangGraph · multi-agent orchestration · tool use · RAG on pgvector · OpenRouter, OpenAI, Anthropic', ar: 'LangGraph · تنسيق متعدد الوكلاء · استدعاء الأدوات · RAG على pgvector · OpenRouter وOpenAI وAnthropic' },
+    note: { en: 'LangGraph · multi-agent orchestration · tool use · RAG on pgvector · OpenRouter · OpenAI · Anthropic', ar: 'LangGraph · تنسيق متعدد الوكلاء · استدعاء الأدوات · RAG على pgvector · OpenRouter · OpenAI · Anthropic' },
   },
   {
     group: { en: 'Backend', ar: 'الواجهة الخلفية' },
@@ -322,7 +322,7 @@ export const ui = {
       paras: [
         'I am Ibrahim Hamdy, a final-year Data Science student at Helwan National University in Cairo, graduating in 2027.',
         'I build systems where a language model is one component among several: it plans, calls tools, keeps state, and gets checked by tests and review gates before anything ships. That means the orchestration, the API behind it, the schema, the client and the container that runs it.',
-        'I would rather publish a flat result than a flattering one. Basira found none of thirteen vulnerable DVWA files with static checks alone; that number is on the site and in the repository, next to the fix plan.',
+        'I would rather publish a flat result than a flattering one. Basira caught eight of the thirteen vulnerable DVWA files with static checks alone; that number is on the site and in the repository, next to the fix plan.',
       ],
       principles: [
         'Architecture first: a living document and written decisions per project.',
@@ -390,7 +390,7 @@ export const ui = {
       paras: [
         'أنا إبراهيم حمدي، طالب سنة أخيرة في علوم البيانات بجامعة حلوان الأهلية في القاهرة، أتخرج في 2027.',
         'أبني أنظمة يكون فيها النموذج اللغوي مكوّنًا بين مكونات: يخطط ويستدعي الأدوات ويحتفظ بالحالة، وتفحصه الاختبارات وبوابات المراجعة قبل شحن أي شيء. هذا يعني التنسيق والواجهة البرمجية والمخطط وتطبيق العميل والحاوية التي تشغّله.',
-        'أفضّل نشر نتيجة ضعيفة على نتيجة مجمّلة. بصيرة لم تجد أيًا من 13 ملفًا معرضًا في DVWA بالفحوص الثابتة وحدها؛ والرقم موجود على الموقع وفي المستودع، بجانب خطة الإصلاح.',
+        'أفضّل نشر نتيجة ضعيفة على نتيجة مجمّلة. بصيرة وجدت 8 من 13 ملفًا معرضًا للثغرات في DVWA بالفحوص الثابتة وحدها؛ والرقم موجود على الموقع وفي المستودع، بجانب خطة الإصلاح.',
       ],
       principles: [
         'المعمارية أولًا: وثيقة حية وقرارات مكتوبة لكل مشروع.',
