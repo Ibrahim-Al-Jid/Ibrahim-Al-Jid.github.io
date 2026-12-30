@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { caseStudies } from '../../../data/caseStudies';
-import { ui, projects, featured } from '../../../data/content';
+import { ui, profile, projects, featured } from '../../../data/content';
 
 export function getStaticPaths() {
   return caseStudies.map((c, i) => ({
@@ -17,21 +17,37 @@ const t = ui.ar;
 const project = projects.find((p) => p.slug === cs.slug) ?? featured.find((p) => p.slug === cs.slug);
 const studySlugs = new Set(caseStudies.map((c) => c.slug));
 const hrefFor = (s: string) => (studySlugs.has(s) ? `/ar/work/${s}` : null);
+const nextProject = next ? projects.find((p) => p.slug === next.slug) ?? featured.find((p) => p.slug === next.slug) : null;
+const checked = new Date(`${profile.numbersChecked}T00:00:00Z`).toLocaleDateString('ar-EG-u-nu-latn', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 // Keep numeric runs LTR inside RTL prose, so "61.5%" does not print as "%61.5".
 const bdi = (m?: string) => isolate(m);
 import { isolate } from '../../../lib/bdi';
 ---
-<Base lang="ar" title={`${cs.titleAr} — إبراهيم حمدي`} description={project?.oneLiner.ar ?? cs.sections[0].body.ar}>
+<Base lang="ar" title={`${cs.titleAr} — إبراهيم حمدي`} description={project?.oneLiner.ar ?? cs.sections[0].body.ar}
+  ogImage={`/assets/og/${cs.slug}.png`}>
   <article class="wrap">
     <header class="cs-head">
       <a class="label" href="/ar/#work">→ {t.cs.back}</a>
       <h1 class="h2" style="margin-top:1rem">{cs.titleAr}</h1>
+      {project?.proves && (
+        <p class="cs-proves">
+          <span class="label">{t.cs.proves}</span>
+          <span set:html={bdi(project.proves.ar)} />
+        </p>
+      )}
       <dl class="cs-facts">
         <div><dt>{t.cs.stack}</dt><dd>{cs.stack.join(' · ')}</dd></div>
         {cs.repo && (
           <div><dt>{t.cs.repo}</dt><dd><a class="link" href={cs.repo} target="_blank" rel="noopener" dir="ltr">{cs.repo.replace('https://github.com/', '')} ↗</a></dd></div>
         )}
         {cs.privateRepo && <div><dt>الوصول</dt><dd>{t.work.privateNote}</dd></div>}
+        {project?.stage && <div><dt>المرحلة</dt><dd>{t.work.stage[project.stage]}</dd></div>}
+        <div><dt>{t.cs.verified}</dt><dd>{checked}</dd></div>
       </dl>
       <p style="margin-top:1.5rem">
         <button class="kbd-btn" type="button" data-copy-link data-label={t.cs.copy} data-copied={t.cs.copied}>{t.cs.copy}</button>
@@ -70,5 +86,13 @@ import { isolate } from '../../../lib/bdi';
         {next && <a class="link" href={hrefFor(next.slug) ?? `/ar/#work`}>{next.titleAr} ←</a>}
       </span>
     </nav>
+
+    {next && (
+      <a class="cs-next" href={hrefFor(next.slug) ?? `/ar/#work`}>
+        <span class="label">{t.cs.nextProject}</span>
+        <span class="cs-next-title">{next.titleAr}</span>
+        {nextProject?.proves && <span class="cs-next-line" set:html={bdi(nextProject.proves.ar)} />}
+      </a>
+    )}
   </article>
 </Base>

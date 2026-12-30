@@ -10,6 +10,9 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ibrahim-al-jid',
   avatar: '/assets/avatar.png',
   cvBase: '/cv',
+  /** The date every number on the project pages was last checked against its
+      own repository. One honest date beats 32 invented ones. */
+  numbersChecked: '2026-12-30',
 };
 
 export const hero = {
@@ -23,6 +26,7 @@ export const hero = {
       'Final-year computer science student in Cairo. I take LLM systems from orchestration to the API, the schema, the client and the Docker file, and I publish the evaluation numbers, including the ones that came out flat.',
     ctaWork: 'Selected work',
     ctaEmail: 'Email me',
+    ctaCv: 'CV',
     facts: [
       { k: 'Based in', v: 'Cairo, Egypt' },
       { k: 'Studying', v: 'B.Sc. Data Science, Helwan National University, 2027' },
@@ -40,6 +44,7 @@ export const hero = {
       'طالب سنة أخيرة في علوم الحاسب بالقاهرة. آخذ أنظمة النماذج اللغوية من التنسيق إلى الواجهة البرمجية وقاعدة البيانات وتطبيق العميل وملف Docker، وأنشر أرقام التقييم كما هي، بما فيها التي جاءت ضعيفة.',
     ctaWork: 'أعمال مختارة',
     ctaEmail: 'راسلني',
+    ctaCv: 'السيرة الذاتية',
     facts: [
       { k: 'المقر', v: 'القاهرة، مصر' },
       { k: 'الدراسة', v: 'بكالوريوس علوم البيانات، جامعة حلوان الأهلية، 2027' },
@@ -58,7 +63,12 @@ export type Featured = {
   repo?: string;
   privateRepo?: boolean;
   caseStudy: boolean;
+  /** One line: what this project demonstrates about how I work. */
+  proves?: { en: string; ar: string };
+  stage?: Stage;
 };
+
+export type Stage = 'delivered' | 'in-progress' | 'research';
 
 export const featured: Featured[] = [
   {
@@ -72,6 +82,8 @@ export const featured: Featured[] = [
     stack: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'React'],
     repo: 'https://github.com/Ibrahim-Al-Jid/Basira',
     caseStudy: true,
+
+    proves: { en: 'Proves the orchestration works end to end: five roles, a tool-using reviewer, and a scored run on a real vulnerable app, gaps included.', ar: 'يثبت أن التنسيق يعمل من أوله لآخره: خمسة أدوار، ومراجع يستدعي الأدوات، وتشغيل مُقيَّم على تطبيق حقيقي قابل للاختراق، بفجواته.' },
   },
   {
     slug: 'tracex',
@@ -84,6 +96,9 @@ export const featured: Featured[] = [
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Docker'],
     repo: 'https://github.com/Ibrahim-Al-Jid/tracex',
     caseStudy: false,
+
+    proves: { en: 'Proves I carry a system past the demo: three phases delivered, the fourth written down and marked unbuilt rather than implied.', ar: 'يثبت أنني أكمل النظام بعد العرض التجريبي: ثلاث مراحل مسلَّمة، والرابعة مكتوبة ومعلَّمة كغير مبنية بدلًا من الإيحاء بها.' },
+    stage: 'in-progress',
   },
   {
     slug: 'targo',
@@ -96,6 +111,8 @@ export const featured: Featured[] = [
     stack: ['Expo', 'React Native', 'Express', 'Prisma', 'PostgreSQL'],
     privateRepo: true,
     caseStudy: false,
+
+    proves: { en: 'Proves I can hold one API and four clients together: two mobile apps, a web app, an Arabic console, and tests that run in CI.', ar: 'يثبت أنني أمسك واجهة برمجية واحدة وأربعة عملاء معًا: تطبيقا موبايل وتطبيق ويب ولوحة عربية واختبارات تعمل في الـCI.' },
   },
   {
     slug: 'fraud',
@@ -108,6 +125,8 @@ export const featured: Featured[] = [
     stack: ['LightGBM', 'scikit-learn'],
     repo: 'https://github.com/Ibrahim-Al-Jid/credit-card-fraud-detection',
     caseStudy: true,
+
+    proves: { en: 'Proves the evaluation is real: a chronological split on 283k transactions, a baseline, and a precision-recall figure that is not flattered.', ar: 'يثبت أن التقييم حقيقي: تقسيم زمني على 283 ألف معاملة، وخط أساس، ورقم دقة-استدعاء غير مجمَّل.' },
   },
   {
     slug: 'trendora',
@@ -120,6 +139,8 @@ export const featured: Featured[] = [
     stack: ['FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript'],
     repo: 'https://github.com/Ibrahim-Al-Jid/Trendora-Control-Center',
     caseStudy: true,
+
+    proves: { en: 'Proves the backend discipline: schema, cache, tests and bilingual documentation in one deployable service.', ar: 'يثبت الانضباط في الخلفية: مخطط وتخزين مؤقت واختبارات وتوثيق بلغتين في خدمة واحدة قابلة للنشر.' },
   },
 ];
 
@@ -145,6 +166,10 @@ export type Project = {
   metric?: { en: string; ar: string };
   stack: string[];
   featured?: boolean;
+  /** One line: what this project demonstrates about how I work. */
+  proves?: { en: string; ar: string };
+  /** Defaults to delivered; only the exceptions are marked on the page. */
+  stage?: Stage;
 };
 
 export const categories: { id: Category | 'all'; en: string; ar: string }[] = [
@@ -160,9 +185,11 @@ export const categories: { id: Category | 'all'; en: string; ar: string }[] = [
   { id: 'mobile-games', en: 'Mobile & Games', ar: 'موبايل وألعاب' },
 ];
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   { slug: 'warsha', image: '', name: 'Warsha', privateRepo: true, categories: ['ai-agents'],
     oneLiner: { en: 'A software company staffed entirely by AI agents: role-based agents take one idea to a tested pull request', ar: 'شركة برمجيات يديرها وكلاء ذكاء اصطناعي: وكلاء بأدوار يحوّلون الفكرة إلى طلب دمج مختبَر' },
+    proves: { en: 'Proves the agent-company idea at its weakest point too: eight migrations and rules enforced in code, not in a prompt.', ar: 'يثبت فكرة الشركة المُدارة بالوكلاء عند أضعف نقطة فيها أيضًا: ثماني ترحيلات وقواعد مفروضة في الكود لا في التعليمات.' },
+    stage: 'delivered',
     metric: { en: '8 migrations · rules enforced in code', ar: '8 ترحيلات · قواعد مفروضة في الكود' }, stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'React', 'Docker'] },
   { slug: 'margin-radar', image: '/assets/projects/margin-radar.svg', name: 'Margin Radar', repo: 'https://github.com/Ibrahim-Al-Jid/margin-radar', categories: ['data-analysis'],
     oneLiner: { en: 'Reads a real Olist catalog and finds the products where freight outweighs the price, with the price each one needs to stop losing money', ar: 'يقرأ كتالوج أوليست الحقيقي ويكشف المنتجات التي يتجاوز فيها الشحن السعر، والسعر الذي يحتاجه كل منها ليتوقف عن الخسارة' },
@@ -190,6 +217,8 @@ export const projects: Project[] = [
     metric: { en: 'PR-AUC 0.803, 76% recall at 0.8 precision', ar: 'PR-AUC 0.803 واستدعاء 76% عند دقة 0.8' }, stack: ['LightGBM', 'scikit-learn'] },
   { slug: 'churn', image: '/assets/projects/churn.webp', name: 'Telco Churn Survival Analysis', repo: 'https://github.com/Ibrahim-Al-Jid/telco-churn-survival-analysis', categories: ['machine-learning'],
     oneLiner: { en: 'Churn as a time-to-event problem: Kaplan-Meier, Cox and AFT on 7,032 customers', ar: 'فقدان العملاء كمسألة زمن-حدث: Kaplan-Meier وCox وAFT على 7,032 عميلًا' },
+    proves: { en: 'Proves I pick the model for the shape of the question: churn as time-to-event, not another classifier.', ar: 'يثبت أنني أختار النموذج بحسب شكل السؤال: فقدان العملاء كزمن-حدث، لا مصنِّفًا آخر.' },
+    stage: 'delivered',
     metric: { en: 'C-index 0.854', ar: 'مؤشر توافق 0.854' }, stack: ['lifelines', 'scikit-learn'] },
   { slug: 'drybean', image: '/assets/projects/drybean.webp', name: 'Dry Bean Explainability', repo: 'https://github.com/Ibrahim-Al-Jid/dry-bean-multiclass-explainability', categories: ['machine-learning'],
     oneLiner: { en: '7-class classifier with exact TreeSHAP vs permutation importance compared', ar: 'مصنف 7 فئات مع مقارنة TreeSHAP الدقيق بأهمية التبديل' },
@@ -217,19 +246,19 @@ export const projects: Project[] = [
     metric: { en: '89.4% test accuracy', ar: 'دقة 89.4% على بيانات الاختبار' }, stack: ['scikit-learn'] },
   { slug: 'mcp-trace-guard', image: '/assets/projects/mcp-trace-guard.svg', name: 'mcp-trace-guard', repo: 'https://github.com/Ibrahim-Al-Jid/mcp-trace-guard', categories: ['security', 'machine-learning'],
     oneLiner: { en: 'Anomaly detection on MCP tool-call traces: sandbox, three detectors, held-out servers', ar: 'كشف الشذوذ في سجلات استدعاء أدوات MCP: بيئة معزولة وثلاثة كواشف وخوادم محجوزة للاختبار' },
-    metric: { en: 'Synthetic attack data; results are not real-world', ar: 'بيانات هجمات اصطناعية؛ النتائج ليست من العالم الحقيقي' }, stack: ['Python'] },
+    metric: { en: 'Synthetic attack data; results are not real-world', ar: 'بيانات هجمات اصطناعية؛ النتائج ليست من العالم الحقيقي' }, stack: ['Python'], stage: 'research' },
   { slug: 'receipt-extract-ar', image: '/assets/projects/receipt-extract-ar.svg', name: 'Arabic Receipt Extraction', repo: 'https://github.com/Ibrahim-Al-Jid/receipt-extract-ar', categories: ['machine-learning'],
     oneLiner: { en: 'Arabic-English receipt fields with calibrated confidence and an abstain-and-ask route, measured on real CORU crops', ar: 'حقول إيصالات عربية-إنجليزية بثقة معايرة ومسار امتناع وسؤال، مقاس على قصاصات CORU حقيقية' },
     metric: { en: 'line-role accuracy 0.642 on test; OCR is the bottleneck', ar: 'دقة دور السطر 0.642 في الاختبار؛ OCR هو عنق الزجاجة' }, stack: ['Python', 'Tesseract'] },
   { slug: 'egycs-bench', image: '/assets/projects/egycs-bench.svg', name: 'EgyCS-Bench', repo: 'https://github.com/Ibrahim-Al-Jid/egycs-bench', categories: ['machine-learning'],
     oneLiner: { en: 'Benchmark for Egyptian Arabic and English code-switched speech; only an Arabic control is measured so far', ar: 'معيار للكلام المصري المخلوط بالإنجليزية؛ لم يُقَس حتى الآن سوى ضابط عربي' },
-    metric: { en: 'Code-switching not yet measured', ar: 'لم يُقَس التبديل اللغوي بعد' }, stack: ['Python'] },
+    metric: { en: 'Code-switching not yet measured', ar: 'لم يُقَس التبديل اللغوي بعد' }, stack: ['Python'], stage: 'research' },
   { slug: 'produce-grade-eg', image: '/assets/projects/produce-grade-eg.svg', name: 'Produce Grading (Tomatoes)', repo: 'https://github.com/Ibrahim-Al-Jid/produce-grade-eg', categories: ['machine-learning'],
     oneLiner: { en: 'Phone-photo tomato grading with calibrated confidence; domain shift tested on a synthetic proxy, grade scale provisional', ar: 'تصنيف الطماطم من صور الهاتف بثقة معايرة؛ اختبار انزياح النطاق على بديل اصطناعي، ومقياس الدرجات مؤقت' },
-    metric: { en: 'No field-condition result claimed', ar: 'لا ادعاء بنتائج ميدانية' }, stack: ['Python', 'MobileNetV3'] },
+    metric: { en: 'No field-condition result claimed', ar: 'لا ادعاء بنتائج ميدانية' }, stack: ['Python', 'MobileNetV3'], stage: 'research' },
   { slug: 'factory-planner', image: '/assets/projects/factory-planner.svg', name: 'Factory Planner', repo: 'https://github.com/Ibrahim-Al-Jid/factory-planner', categories: ['machine-learning'],
     oneLiner: { en: 'Predict-then-optimize production planning with OR-Tools CP-SAT, on a simulation; the main hypothesis was not supported', ar: 'تخطيط إنتاج تنبؤ ثم تحسين بـ OR-Tools CP-SAT على محاكاة؛ الفرضية الرئيسية لم تتأكد' },
-    metric: { en: 'Simulation only, negative first result', ar: 'محاكاة فقط ونتيجة أولى سلبية' }, stack: ['Python', 'OR-Tools'] },
+    metric: { en: 'Simulation only, negative first result', ar: 'محاكاة فقط ونتيجة أولى سلبية' }, stack: ['Python', 'OR-Tools'], stage: 'research' },
   { slug: 'robot-dqn', image: '/assets/projects/robot-dqn.svg', name: 'Robot Delivery DQN', repo: 'https://github.com/Ibrahim-Al-Jid/robot-delivery-dqn', categories: ['machine-learning'],
     oneLiner: { en: 'Grid-world delivery game with two DQN agents (small and deep) trained and compared on the same environment', ar: 'لعبة توصيل على شبكة مع وكيلي DQN (صغير وعميق) دُرّبا وقورنا على البيئة نفسها' }, stack: ['Python', 'PyTorch', 'Tkinter'] },
   { slug: 'info-modeling', image: '/assets/projects/info-modeling.svg', name: 'Information Modeling Portfolio', repo: 'https://github.com/Ibrahim-Al-Jid/Information-Modeling-Portfolio', categories: ['databases'],
@@ -240,6 +269,8 @@ export const projects: Project[] = [
     metric: { en: '131 tests', ar: '131 اختبارًا' }, stack: ['FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'Docker'] },
   { slug: 'campus', image: '/assets/projects/campus.svg', name: 'Student Management System', privateRepo: true, categories: ['web-backend'],
     oneLiner: { en: 'University administration: 8 roles, server-enforced permissions, MFA, EN/AR with RTL', ar: 'إدارة جامعية: 8 أدوار وصلاحيات مفروضة من الخادم وMFA وعربي/إنجليزي RTL' },
+    proves: { en: 'Proves the security model is enforced on the server: eight roles, MFA, and Arabic RTL as a first-class language.', ar: 'يثبت أن نموذج الصلاحيات مفروض على الخادم: ثمانية أدوار، وMFA، وعربية RTL كلغة أساسية.' },
+    stage: 'delivered',
     metric: { en: '8 roles', ar: '8 أدوار' }, stack: ['FastAPI', 'React 19', 'TypeScript', 'PostgreSQL'] },
   { slug: 'san3a', image: '/assets/projects/san3a.svg', name: 'San3a', privateRepo: true, categories: ['web-backend'],
     oneLiner: { en: 'Handcrafts marketplace: buyer storefront + artisan portal', ar: 'سوق للحرف اليدوية: واجهة مشترين وبوابة حرفيين' }, stack: ['React', 'TypeScript'] },
@@ -263,6 +294,25 @@ export const projects: Project[] = [
   { slug: 'algo', image: '/assets/projects/algo.webp', name: 'Algorithm Problems in Python', repo: 'https://github.com/Ibrahim-Al-Jid/algorithm-problems-python', categories: [],
     oneLiner: { en: 'Ten classics with optimized solutions, complexity analysis, unit tests', ar: 'عشر مسائل كلاسيكية بحلول محسنة وتحليل تعقيد واختبارات وحدة' }, stack: ['Python'] },
 ];
+
+// The archive is ordered by capability, not by stack. What the work shows I can
+// do comes first; the technology is a detail inside that capability, and the
+// filter row is there for anyone who wants to slice by it instead.
+const capabilityOrder = [
+  'warsha', 'tracex',
+  'mcp-trace-guard', 'secure-records', 'campus-net',
+  'ml-portfolio', 'fraud', 'churn', 'drybean', 'bike', 'deposit', 'movielens', 'newsgroups', 'audi', 'bigmart', 'fashion',
+  'receipt-extract-ar', 'egycs-bench', 'produce-grade-eg', 'factory-planner', 'robot-dqn',
+  'margin-radar', 'catalog-doctor', 'bundle-builder', 'powerbi', 'covid', 'nile-delta-flights',
+  'info-modeling', 'oracle', 'companydb',
+  'trendora', 'campus', 'san3a', 'targo',
+  'mashwar', 'algo',
+];
+export const projects: Project[] = projectList.slice().sort((a, b) => {
+  const ia = capabilityOrder.indexOf(a.slug);
+  const ib = capabilityOrder.indexOf(b.slug);
+  return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+});
 
 
 export const skills: { group: { en: string; ar: string }; note: { en: string; ar: string } }[] = [
@@ -307,7 +357,7 @@ export const ui = {
       title: 'Five projects, and an archive of the rest.',
       sub: 'Every number here comes from a run I can point at. Where a result is provisional or a phase is unfinished, the line says so.',
       archiveTitle: 'The archive',
-      archiveNote: 'Thirty-two more repositories, grouped by what they are.',
+      archiveNote: 'Thirty-two more repositories, ordered by what they show I can do. A row without a stage is built and pushed.',
       search: 'Search projects, stacks, metrics',
       all: 'All',
       showing: (n: number, total: number) => `${n} of ${total}`,
@@ -317,6 +367,11 @@ export const ui = {
       privateRepo: 'Private',
       privateNote: 'Architecture walkthrough on request',
       readCase: 'Read the case study',
+      stage: {
+        delivered: 'Delivered',
+        'in-progress': 'In progress',
+        research: 'Research',
+      } as Record<Stage, string>,
     },
     about: {
       index: '02 — About',
@@ -361,7 +416,7 @@ export const ui = {
     contact: {
       index: '04 — Contact',
       title: 'Open to internships and junior roles.',
-      sub: 'Email is the fastest route. I answer within a day.',
+      sub: 'Email is the fastest route. I answer within a day, Cairo time (EET).',
       copyEmail: 'Copy address',
       copied: 'Copied',
       cvTitle: 'CV',
@@ -390,6 +445,9 @@ export const ui = {
       copied: 'Copied',
       stack: 'Stack',
       repo: 'Repository',
+      proves: 'What this proves',
+      nextProject: 'Next project',
+      verified: 'Numbers checked',
     },
   },
   ar: {
@@ -399,7 +457,7 @@ export const ui = {
       title: 'خمسة مشاريع، وأرشيف للبقية.',
       sub: 'كل رقم هنا من تشغيل أستطيع الإشارة إليه. وحين تكون النتيجة مؤقتة أو المرحلة غير مكتملة، يذكر السطر ذلك.',
       archiveTitle: 'الأرشيف',
-      archiveNote: 'اثنان وثلاثون مستودعًا آخر، مرتبة حسب نوعها.',
+      archiveNote: 'اثنان وثلاثون مستودعًا آخر، مرتبة حسب ما تُثبته من قدرة. وأي صف بلا مرحلة يعني أنه مبني ومدفوع.',
       search: 'ابحث في المشاريع والتقنيات والأرقام',
       all: 'الكل',
       showing: (n: number, total: number) => `${n} من ${total}`,
@@ -409,6 +467,11 @@ export const ui = {
       privateRepo: 'خاص',
       privateNote: 'جولة في المعمارية عند الطلب',
       readCase: 'اقرأ دراسة الحالة',
+      stage: {
+        delivered: 'مكتمل',
+        'in-progress': 'قيد العمل',
+        research: 'بحثي',
+      } as Record<Stage, string>,
     },
     about: {
       index: '02 — نبذة',
@@ -453,7 +516,7 @@ export const ui = {
     contact: {
       index: '04 — تواصل',
       title: 'متاح للتدريب والوظائف المبتدئة.',
-      sub: 'البريد أسرع طريق. أرد في غضون يوم.',
+      sub: 'البريد أسرع طريق. أرد في غضون يوم، بتوقيت القاهرة (EET).',
       copyEmail: 'انسخ العنوان',
       copied: 'تم النسخ',
       cvTitle: 'السيرة الذاتية',
@@ -482,6 +545,9 @@ export const ui = {
       copied: 'تم النسخ',
       stack: 'التقنيات',
       repo: 'المستودع',
+      proves: 'ما يثبته هذا العمل',
+      nextProject: 'المشروع التالي',
+      verified: 'الأرقام مُراجعة في',
     },
   },
 } as const;

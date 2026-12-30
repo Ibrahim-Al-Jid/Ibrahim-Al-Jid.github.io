@@ -96,6 +96,9 @@ import { isolate } from '../lib/bdi';
                 <span class="archive-name">
                   {to ? <a href={to}>{p.name}</a> : <span>{p.name}</span>}
                   {p.privateRepo && <span class="label" style="margin-inline-start:0.5rem">{s.privateRepo}</span>}
+                  {p.stage && p.stage !== 'delivered' && (
+                    <span class="stage-chip" style="margin-inline-start:0.5rem">{s.stage[p.stage]}</span>
+                  )}
                 </span>
                 <span class="archive-one"><Fragment set:html={bdi(p.oneLiner[lang])} /></span>
                 <span class="archive-meta">

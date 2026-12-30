@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { caseStudies } from '../../data/caseStudies';
-import { ui, projects, featured } from '../../data/content';
+import { ui, profile, projects, featured } from '../../data/content';
 
 export function getStaticPaths() {
   return caseStudies.map((c, i) => ({
@@ -17,6 +17,14 @@ const t = ui.en;
 const project = projects.find((p) => p.slug === cs.slug) ?? featured.find((p) => p.slug === cs.slug);
 const studySlugs = new Set(caseStudies.map((c) => c.slug));
 const hrefFor = (s: string) => (studySlugs.has(s) ? `/work/${s}` : null);
+const nextProject = next ? projects.find((p) => p.slug === next.slug) ?? featured.find((p) => p.slug === next.slug) : null;
+// The date the numbers on this page were last checked against the repository.
+const checked = new Date(`${profile.numbersChecked}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 <Base lang="en" title={`${cs.title} — Ibrahim Hamdy`} description={project?.oneLiner.en ?? cs.sections[0].body.en}
   ogImage={`/assets/og/${cs.slug}.png`}>
@@ -24,12 +32,20 @@ const hrefFor = (s: string) => (studySlugs.has(s) ? `/work/${s}` : null);
     <header class="cs-head">
       <a class="label" href="/#work">← {t.cs.back}</a>
       <h1 class="h2" style="margin-top:1rem">{cs.title}</h1>
+      {project?.proves && (
+        <p class="cs-proves">
+          <span class="label">{t.cs.proves}</span>
+          <span>{project.proves.en}</span>
+        </p>
+      )}
       <dl class="cs-facts">
         <div><dt>{t.cs.stack}</dt><dd>{cs.stack.join(' · ')}</dd></div>
         {cs.repo && (
           <div><dt>{t.cs.repo}</dt><dd><a class="link" href={cs.repo} target="_blank" rel="noopener" dir="ltr">{cs.repo.replace('https://github.com/', '')} ↗</a></dd></div>
         )}
         {cs.privateRepo && <div><dt>Access</dt><dd>{t.work.privateNote}</dd></div>}
+        {project?.stage && <div><dt>Stage</dt><dd>{t.work.stage[project.stage]}</dd></div>}
+        <div><dt>{t.cs.verified}</dt><dd>{checked}</dd></div>
       </dl>
       <p style="margin-top:1.5rem">
         <button class="kbd-btn" type="button" data-copy-link data-label={t.cs.copy} data-copied={t.cs.copied}>{t.cs.copy}</button>
@@ -68,5 +84,13 @@ const hrefFor = (s: string) => (studySlugs.has(s) ? `/work/${s}` : null);
         {next && <a class="link" href={hrefFor(next.slug) ?? `/#work`}>{next.title} →</a>}
       </span>
     </nav>
+
+    {next && (
+      <a class="cs-next" href={hrefFor(next.slug) ?? `/#work`}>
+        <span class="label">{t.cs.nextProject}</span>
+        <span class="cs-next-title">{next.title}</span>
+        {nextProject?.proves && <span class="cs-next-line">{nextProject.proves.en}</span>}
+      </a>
+    )}
   </article>
 </Base>

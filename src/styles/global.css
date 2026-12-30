@@ -642,9 +642,29 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 }
 
 /* ---------------------------------------------------------------- print */
+/* ---------------------------------------------------------------- print
+   A printed page should read like a document: no chrome, no buttons, links
+   spelled out so they survive on paper, and nothing split across a page
+   break in the middle of a row. */
 @media print {
-  .site-header, .progress, .palette-dialog, .preview-pane { display: none !important; }
-  body { background: #fff; }
+  .site-header, .progress, .palette-dialog, .preview-pane, .row-preview,
+  .skip-link, .hero-actions, .archive-bar, .copy-email, .kbd-btn, .cs-nav,
+  .cs-next, .lang-toggle, .footer-nav { display: none !important; }
+  :root { --paper: #fff; --paper-deep: #fff; --ink: #000; --ink-2: #111; --muted: #333; --rule: #999; }
+  html, body { background: #fff; color: #000; font-size: 10.5pt; }
+  a { color: #000; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #444; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .section { padding-block: 1.2rem; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .archive-row, .cs-facts > div, .preview-figure { break-inside: avoid; }
+  .cs-body { display: block; }
+  .cs-body nav { display: none; }
+  .hero { min-height: 0; }
+  /* the accent is a screen affordance; on paper everything is ink */
+  .label, .section-index, .cs-section h2, .num { color: #000 !important; }
+  .cs-proves { border-color: #000; }
+  .stage-chip { color: #000; border-color: #000; }
 }
 
 /* ------------------------------------------------- hero role, capabilities */
@@ -715,3 +735,59 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 .row-preview.is-visible { display: block; opacity: 1; }
 .row-preview img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) { .row-preview { transition: none; } }
+
+/* ------------------------------------------------- case study additions */
+.cs-proves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: baseline;
+  max-width: 52ch;
+  margin-top: 1.1rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid var(--accent);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.cs-proves .label { color: var(--muted); }
+
+.cs-next {
+  display: block;
+  margin-top: 1rem;
+  padding: 1.25rem 0 0.25rem;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.cs-next-title {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--display);
+  font-size: var(--t-h3);
+  color: var(--ink);
+}
+.cs-next-line {
+  display: block;
+  margin-top: 0.35rem;
+  max-width: 56ch;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.cs-next:hover .cs-next-title { color: var(--accent); }
+
+/* a stage that is not the default, next to the project name */
+.stage-chip {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding: 0.05rem 0.35rem;
+  white-space: nowrap;
+}
+
+/* focus has to survive both backgrounds: accent on paper, paper on accent */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.palette-dialog :focus-visible,
+.skip-link:focus-visible { outline-color: var(--paper); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 1px; }
