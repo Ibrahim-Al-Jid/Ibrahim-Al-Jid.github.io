@@ -138,25 +138,58 @@ const bdi = (m?: string) =>
       if (emptyEl) emptyEl.toggleAttribute('hidden', shown !== 0);
     };
 
-    input.addEventListener('input', apply);
+    const writeUrl = () => {
+      const url = new URL(window.location.href);
+      const q = (input.value || '').trim();
+      if (q) url.searchParams.set('q', q);
+      else url.searchParams.delete('q');
+      if (cat === 'all') url.searchParams.delete('cat');
+      else url.searchParams.set('cat', cat);
+      history.replaceState(null, '', url);
+    };
+
+    input.addEventListener('input', () => {
+      apply();
+      writeUrl();
+    });
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         cat = b.getAttribute('data-cat') || 'all';
         buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        const url = new URL(window.location.href);
-        if (cat === 'all') url.searchParams.delete('cat');
-        else url.searchParams.set('cat', cat);
-        history.replaceState(null, '', url);
         apply();
+        writeUrl();
       })
     );
 
-    const wanted = new URLSearchParams(window.location.search).get('cat');
+    const params = new URLSearchParams(window.location.search);
+    const wantedQuery = params.get('q');
+    if (wantedQuery) input.value = wantedQuery;
+    const wanted = params.get('cat');
     const preset = wanted && buttons.find((b) => b.getAttribute('data-cat') === wanted);
     if (preset) {
       cat = wanted;
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === preset)));
     }
     apply();
+
+    // Coming back from a project should land where the reader left, not just with
+    // the same query: the filtered list has a different height, so the browser's
+    // own restore lands in the wrong place.
+    const KEY = 'archive-scroll';
+    const here = location.pathname + location.search;
+    const saved = sessionStorage.getItem(KEY);
+    if (saved) {
+      sessionStorage.removeItem(KEY);
+      try {
+        const prev = JSON.parse(saved);
+        if (prev.url === here && typeof prev.y === 'number') {
+          requestAnimationFrame(() => window.scrollTo({ top: prev.y, behavior: 'instant' }));
+        }
+      } catch {}
+    }
+    window.addEventListener('pagehide', (event) => {
+      if (event.persisted) return;
+      sessionStorage.setItem(KEY, JSON.stringify({ url: location.pathname + location.search, y: window.scrollY }));
+    });
   }
 </script>

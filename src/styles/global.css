@@ -495,6 +495,12 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 .archive-one { color: var(--muted); font-size: var(--t-small); grid-column: 1; }
 .archive-meta { font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); text-align: end; grid-row: 1; grid-column: 2; }
 .archive-empty { padding: 2rem 0; color: var(--muted); font-family: var(--mono); font-size: var(--t-small); }
+/* Narrow screens: the metric column was squeezing the name column to nothing,
+   so a tap on a project name landed on the metric instead of the link. */
+@media (max-width: 720px) {
+  .archive-row { grid-template-columns: minmax(0, 1fr); }
+  .archive-meta { grid-row: auto; grid-column: 1; text-align: start; }
+}
 
 /* ---------------------------------------------------------------- about */
 .about-grid {
@@ -572,6 +578,7 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 .cs-contents { list-style: none; margin: 0; padding: 0; position: sticky; top: 6.5rem; display: flex; flex-direction: column; gap: 0.1rem; }
 .cs-contents a { display: block; padding: 0.4rem 0; font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); }
 .cs-contents a:hover, .cs-contents a:focus-visible { color: var(--accent); }
+.cs-contents a[aria-current="true"] { color: var(--ink); }
 .cs-contents a span { color: var(--rule); margin-inline-end: 0.6rem; }
 .cs-section + .cs-section { margin-top: 2.5rem; }
 .cs-section h2 { font-size: var(--t-small); font-family: var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
@@ -631,16 +638,9 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 .palette-hint { padding: 0.5rem 1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); display: flex; gap: 1rem; }
 
 /* ---------------------------------------------------------------- motion */
-html.js .reveal { opacity: 0; transform: translateY(14px); }
-html.js .reveal.in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  html.js .reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

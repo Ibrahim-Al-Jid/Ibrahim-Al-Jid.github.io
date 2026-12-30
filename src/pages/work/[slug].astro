@@ -18,7 +18,8 @@ const project = projects.find((p) => p.slug === cs.slug) ?? featured.find((p) =>
 const studySlugs = new Set(caseStudies.map((c) => c.slug));
 const hrefFor = (s: string) => (studySlugs.has(s) ? `/work/${s}` : null);
 ---
-<Base lang="en" title={`${cs.title} — Ibrahim Hamdy`} description={project?.oneLiner.en ?? cs.sections[0].body.en}>
+<Base lang="en" title={`${cs.title} — Ibrahim Hamdy`} description={project?.oneLiner.en ?? cs.sections[0].body.en}
+  ogImage={`/assets/og/${cs.slug}.png`}>
   <article class="wrap">
     <header class="cs-head">
       <a class="label" href="/#work">← {t.cs.back}</a>

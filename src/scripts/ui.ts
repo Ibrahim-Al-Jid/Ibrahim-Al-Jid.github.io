@@ -1,5 +1,5 @@
-// Page chrome: reading progress and scroll reveals. Both are enhancements:
-// with scripting off the page is complete and readable.
+// Page chrome: reading progress, the contents rail, copy-link. All of it is an
+// enhancement: with scripting off the page is complete and readable.
 
 const bar = document.getElementById('progress');
 if (bar) {
@@ -18,24 +18,24 @@ if (bar) {
   update();
 }
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const targets = document.querySelectorAll('.reveal');
-if (targets.length) {
-  if (reduced) {
-    targets.forEach((el) => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.1, rootMargin: '0px 0px -4% 0px' }
-    );
-    targets.forEach((el) => io.observe(el));
-  }
+// Contents rail on a case study: mark the section you are reading.
+const rail = document.querySelector('.cs-contents');
+if (rail) {
+  const links = Array.from(rail.querySelectorAll('a'));
+  const pairs = links
+    .map((a) => [a, document.querySelector(a.getAttribute('href') || '')] as const)
+    .filter(([, el]) => el);
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        pairs.find(([, el]) => el === entry.target)?.[0].setAttribute('aria-current', 'true');
+      });
+    },
+    { rootMargin: '-15% 0px -70% 0px' },
+  );
+  pairs.forEach(([, el]) => io.observe(el as Element));
 }
 
 // Case-study copy-link control.
