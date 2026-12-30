@@ -1,33 +1,47 @@
 ---
-import { ui, profile, type Lang } from '../data/content';
+import { ui, profile, history, type Lang } from '../data/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const s = t.sections.about;
+const s = t.about;
 ---
-<section id="about" class="section-pad border-t border-[var(--color-line)]">
-  <div class="max-w-6xl mx-auto px-5 grid gap-10 md:grid-cols-[auto_1fr] items-start">
-    <div class="reveal">
-      <div class="rounded-2xl p-[2.5px] bg-gradient-to-br from-[var(--color-accent)] via-[rgba(14,165,233,0.25)] to-transparent w-fit">
-        <img src={profile.avatar} alt={lang === 'ar' ? 'صورة إبراهيم حمدي' : 'Ibrahim Hamdy'}
-          width="220" height="220" class="rounded-[calc(1rem-2.5px)] aspect-square object-cover bg-[#0F1B2E]" loading="lazy" />
-      </div>
+<section id="about" class="section">
+  <div class="wrap split">
+    <div class="rail">
+      <div class="rail-inner"><p class="section-index">{s.index}</p></div>
     </div>
+
     <div>
-      <p class="eyebrow reveal">{s.eyebrow}</p>
-      <h2 class="reveal text-3xl sm:text-5xl font-bold tracking-tight mt-3">{s.title}</h2>
-      {t.aboutParas.map((p) => (
-        <p class="reveal mt-5 text-[var(--color-muted)] leading-relaxed max-w-2xl">{p}</p>
-      ))}
-      <ul class="reveal mt-6 space-y-2.5 max-w-2xl">
-        {t.howIWork.map((x) => (
-          <li class="flex gap-3 text-sm text-[var(--color-text)] leading-relaxed">
-            <span class="text-[var(--color-accent)] mt-0.5" aria-hidden="true">▸</span>
-            <span>{x}</span>
-          </li>
-        ))}
-      </ul>
+      <h2 class="h2">{s.title}</h2>
+
+      <div class="about-grid" style="margin-top:2rem">
+        <div>
+          <img class="portrait" src={profile.avatar} alt={lang === 'ar' ? 'إبراهيم حمدي' : 'Ibrahim Hamdy'} width="460" height="460" loading="lazy" />
+        </div>
+        <div>
+          {s.paras.map((p) => <p class="prose">{p}</p>)}
+
+          <ul class="principles">
+            {s.principles.map((p, i) => (
+              <li>
+                <span class="marker num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h3 class="label" style="margin-top:2.5rem">{s.historyTitle}</h3>
+          <ol class="history">
+            {history.map((h) => (
+              <li>
+                <span class="year num">{h.year}</span>
+                <span>{h.text[lang]}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </div>
   </div>
 </section>

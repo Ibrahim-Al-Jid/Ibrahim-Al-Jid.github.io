@@ -1,47 +1,70 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { caseStudies } from '../../data/caseStudies';
-import { ui, projects, categories } from '../../data/content';
+import { ui, projects } from '../../data/content';
 
 export function getStaticPaths() {
-  return caseStudies.map((c) => ({ params: { slug: c.slug } }));
+  return caseStudies.map((c, i) => ({
+    params: { slug: c.slug },
+    props: { prev: caseStudies[i - 1] ?? null, next: caseStudies[i + 1] ?? null },
+  }));
 }
 
 const { slug } = Astro.params;
+const { prev, next } = Astro.props as { prev: any; next: any };
 const cs = caseStudies.find((c) => c.slug === slug)!;
 const t = ui.en;
-
-// The back link follows the project's own primary discipline; case studies that
-// live under the AI Agents section rather than the projects grid fall back to it.
 const project = projects.find((p) => p.slug === cs.slug);
-const primary = project?.categories[0];
-const primaryLabel = categories.find((c) => c.id === primary)?.en;
-const back = primary && primaryLabel
-  ? { label: primaryLabel, href: `/?cat=${primary}#work` }
-  : { label: t.nav.agents, href: '/#agents' };
+const studySlugs = new Set(caseStudies.map((c) => c.slug));
+const hrefFor = (s: string) => (studySlugs.has(s) ? `/work/${s}` : null);
 ---
 <Base lang="en" title={`${cs.title} — Ibrahim Hamdy`} description={cs.sections[0].body.en}>
-  <article class="max-w-3xl mx-auto px-5 pt-32 pb-20">
-    <a href={back.href} class="chip hover:border-[var(--color-accent)] transition-colors">← {back.label}</a>
-    <div class="mt-6 flex items-center gap-3">
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">{cs.title}</h1>
-      {cs.privateRepo && <span class="chip">Private</span>}
+  <article class="wrap">
+    <header class="cs-head">
+      <a class="label" href="/#work">← {t.cs.back}</a>
+      <h1 class="h2" style="margin-top:1rem">{cs.title}</h1>
+      <dl class="cs-facts">
+        <div><dt>{t.cs.stack}</dt><dd>{cs.stack.join(' · ')}</dd></div>
+        {cs.repo && (
+          <div><dt>{t.cs.repo}</dt><dd><a class="link" href={cs.repo} target="_blank" rel="noopener" dir="ltr">{cs.repo.replace('https://github.com/', '')} ↗</a></dd></div>
+        )}
+        {cs.privateRepo && <div><dt>Access</dt><dd>{t.work.privateNote}</dd></div>}
+      </dl>
+      <p style="margin-top:1.5rem">
+        <button class="kbd-btn" type="button" data-copy-link data-label={t.cs.copy} data-copied={t.cs.copied}>{t.cs.copy}</button>
+      </p>
+    </header>
+
+    <div class="cs-body">
+      <nav aria-label={t.cs.contents}>
+        <ol class="cs-contents">
+          {cs.sections.map((s, i) => (
+            <li><a href={`#s-${i + 1}`}>{s.heading.en}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div>
+        {cs.sections.map((s, i) => (
+          <section class="cs-section" id={`s-${i + 1}`}>
+            <h2>{s.heading.en}</h2>
+            <p>{s.body.en}</p>
+          </section>
+        ))}
+
+        {project?.metric && (
+          <p class="label" style="margin-top:2.5rem">{project.metric.en}</p>
+        )}
+      </div>
     </div>
-    <div class="mt-4 flex flex-wrap gap-2">
-      {cs.stack.map((x) => <span class="chip">{x}</span>)}
-    </div>
-    {cs.repo && (
-      <a href={cs.repo} target="_blank" rel="noopener" class="inline-block mt-4 text-[var(--color-accent)] hover:underline">{t.viewRepo} ↗</a>
-    )}
-    {cs.privateRepo && <p class="mt-4 text-sm text-[var(--color-muted)]">{t.privateNote}</p>}
-    <img src={cs.image} alt={`${cs.title} — project visual`} width="1200" height="630" loading="eager" class="mt-8 w-full aspect-video object-cover rounded-xl border border-[var(--color-line)] bg-[#0F1B2E]" />
-    <div class="mt-10 space-y-8">
-      {cs.sections.map((s) => (
-        <section class="reveal">
-          <h2 class="font-mono text-sm uppercase tracking-wider text-[var(--color-accent)]">{s.heading.en}</h2>
-          <p class="mt-2 text-[var(--color-muted)] leading-relaxed">{s.body.en}</p>
-        </section>
-      ))}
-    </div>
+
+    <nav class="cs-nav" aria-label="Case studies">
+      <span>
+        {prev && <a class="link" href={hrefFor(prev.slug) ?? `/#work`}>← {prev.title}</a>}
+      </span>
+      <span>
+        {next && <a class="link" href={hrefFor(next.slug) ?? `/#work`}>{next.title} →</a>}
+      </span>
+    </nav>
   </article>
 </Base>

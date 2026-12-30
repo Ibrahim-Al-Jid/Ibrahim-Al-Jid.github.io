@@ -2,15 +2,11 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="en" title="404 — Ibrahim Hamdy" description="Page not found.">
-  <div class="min-h-[70vh] flex flex-col items-center justify-center px-5 text-center pt-16 gap-12">
-    <div>
-      <p class="metric-num text-7xl font-bold">404</p>
-      <p class="mt-4 text-[var(--color-muted)]">This page does not exist.</p>
-      <a href="/" class="btn-primary mt-6 inline-block">Back home</a>
-    </div>
-    <div dir="rtl" lang="ar">
-      <p class="text-[var(--color-muted)]">هذه الصفحة غير موجودة.</p>
-      <a href="/ar/" class="btn-primary mt-6 inline-block">العودة إلى الرئيسية</a>
-    </div>
+  <div class="wrap" style="padding-block:clamp(4rem,12vw,9rem)">
+    <p class="label">404</p>
+    <h1 class="h2" style="margin-top:1rem">This page does not exist.</h1>
+    <p class="prose muted" style="margin-top:0.75rem">The link may be old, or the project may have moved.</p>
+    <p style="margin-top:2rem"><a class="link" href="/">Back to the site</a></p>
+    <p dir="rtl" lang="ar" style="margin-top:2rem"><a class="link" href="/ar/">العودة إلى الموقع</a></p>
   </div>
 </Base>

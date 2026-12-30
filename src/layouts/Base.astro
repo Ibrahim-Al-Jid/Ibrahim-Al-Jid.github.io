@@ -1,27 +1,27 @@
 ---
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
 import '../styles/global.css';
 import { ui, profile, type Lang } from '../data/content';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Palette from '../components/Palette.astro';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** Case-study pages pass their own path so the palette can offer every project. */
+  page?: string;
 }
 const { lang, title, description } = Astro.props;
 const t = ui[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otherLang: Lang = lang === 'en' ? 'ar' : 'en';
-const otherPath = lang === 'en' ? `/ar${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}` : Astro.url.pathname.replace(/^\/ar/, '') || '/';
+const otherPath =
+  lang === 'en'
+    ? `/ar${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}`
+    : Astro.url.pathname.replace(/^\/ar/, '') || '/';
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -35,32 +35,51 @@ const otherPath = lang === 'en' ? `/ar${Astro.url.pathname === '/' ? '/' : Astro
     <link rel="alternate" hreflang={otherLang} href={new URL(otherPath, Astro.site)} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#f6f2ea" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ibrahim Hamdy" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/assets/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Ibrahim Hamdy',
       url: Astro.site,
-      image: new URL(profile.avatar, Astro.site),
-      jobTitle: 'AI Engineer & Data Scientist',
+      image: new URL('/assets/og.png', Astro.site),
+      jobTitle: 'AI Engineer',
       address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
       sameAs: [profile.github, profile.linkedin],
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Helwan National University' },
     })} />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#04202f]">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <a href="#main" class="skip">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
     <Nav lang={lang} t={t} otherPath={otherPath} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} t={t} />
-    <script src="../scripts/motion.ts"></script>
+    <Palette lang={lang} t={t} />
+    <script src="../scripts/ui.ts"></script>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+</style>

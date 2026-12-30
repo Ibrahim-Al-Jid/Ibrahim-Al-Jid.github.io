@@ -1,123 +1,158 @@
 ---
-import { projects, categories, ui, type Lang } from '../data/content';
+import { featured, projects, categories, ui, type Lang } from '../data/content';
 import { caseStudies } from '../data/caseStudies';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const s = t.sections.work;
+const s = t.work;
 const base = lang === 'ar' ? '/ar' : '';
-const caseStudySlugs = new Set(caseStudies.map((c) => c.slug));
-
-const wrapId = `work-filter-${lang}`;
-const groupName = `project-filter-${lang}`;
-const filterLabel = lang === 'ar' ? 'تصفية المشاريع حسب التخصص' : 'Filter projects by discipline';
-const initialCount = lang === 'ar' ? `المعروض ${projects.length} من ${projects.length}` : `Showing ${projects.length} of ${projects.length}`;
-
-// The filter is driven by radio inputs plus :has(), so it keeps working with
-// JavaScript off. Each rule hides the cards whose category list does not
-// include the checked discipline; "All" shows everything.
-const filterRules = [
-  `#${wrapId} .work-card { display: none; }`,
-  `#${wrapId}:has(#${groupName}-all:checked) .work-card { display: flex; }`,
-  ...categories
-    .filter((c) => c.id !== 'all')
-    .map((c) => `#${wrapId}:has(#${groupName}-${c.id}:checked) .work-card[data-categories~="${c.id}"] { display: flex; }`),
-];
-
-const filterCss = [
-  `#${wrapId} .filter-chip { cursor: pointer; user-select: none; }`,
-  `#${wrapId} .filter-chip:hover { color: var(--color-text); border-color: var(--color-accent); }`,
-  `#${wrapId} .filter-chip:has(input:checked) { color: var(--color-accent); border-color: var(--color-accent); }`,
-  `#${wrapId} .filter-chip:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }`,
-  // The live count is a JavaScript enhancement; hide the static fallback text
-  // when scripting is off so it can never claim the wrong number.
-  `#${wrapId} [data-filter-count] { display: none; }`,
-  `html.js #${wrapId} [data-filter-count] { display: block; }`,
-  `@supports selector(:has(*)) {`,
-  ...filterRules.map((r) => `  ${r}`),
-  `}`,
-].join('\n');
+const studySlugs = new Set(caseStudies.map((c) => c.slug));
+const featuredSlugs = new Set(featured.map((f) => f.slug));
+const archive = projects.filter((p) => !featuredSlugs.has(p.slug));
+const total = archive.length;
+const href = (slug: string) => (studySlugs.has(slug) ? `${base}/work/${slug}` : null);
 ---
-<section id="work" class="section-pad border-t border-[var(--color-line)]">
-  <div class="max-w-6xl mx-auto px-5">
-    <p class="eyebrow reveal">{s.eyebrow}</p>
-    <h2 class="reveal text-3xl sm:text-5xl font-bold tracking-tight mt-3">{s.title}</h2>
-    <p class="reveal mt-4 text-[var(--color-muted)] max-w-2xl leading-relaxed">{s.sub}</p>
-
-    <div id={wrapId} class="mt-8">
-      <div class="reveal flex flex-wrap gap-2" role="radiogroup" aria-label={filterLabel}>
-        {categories.map((c, i) => (
-          <label for={`${groupName}-${c.id}`} class="chip filter-chip transition-colors">
-            <input type="radio" name={groupName} id={`${groupName}-${c.id}`} value={c.id} class="sr-only" checked={i === 0} />
-            {c[lang]}
-          </label>
-        ))}
+<section id="work" class="section">
+  <div class="wrap split">
+    <div class="rail">
+      <div class="rail-inner">
+        <p class="section-index">{s.index}</p>
       </div>
+    </div>
 
-      <p class="mt-3 text-xs text-[var(--color-muted)]" aria-live="polite" data-filter-count>{initialCount}</p>
+    <div>
+      <h2 class="h2">{s.title}</h2>
+      <p class="prose muted" style="margin-top:0.85rem">{s.sub}</p>
 
-      <div id="work-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <article class="card reveal overflow-hidden flex flex-col work-card" data-categories={p.categories.join(' ')}>
-            <img src={p.image} alt={`${p.name} — ${lang === 'ar' ? 'صورة من المشروع' : 'project visual'}`} width="600" height="315" loading="lazy" class="w-full aspect-video object-cover border-b border-[var(--color-line)] bg-[#0F1B2E]" />
-            <div class="p-6 flex flex-col flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-semibold text-lg leading-snug">{p.name}</h3>
-                {p.privateRepo && <span class="chip shrink-0">{lang === 'ar' ? 'خاص' : 'Private'}</span>}
-              </div>
-              <p class="mt-2 text-sm text-[var(--color-muted)] leading-relaxed flex-1">{p.oneLiner[lang]}</p>
-              {p.metric && <p class="mt-3 metric-num text-sm">{p.metric[lang]}</p>}
-              <div class="mt-4 flex flex-wrap gap-1.5">
-                {p.stack.slice(0, 4).map((x) => <span class="chip">{x}</span>)}
-              </div>
-              <div class="mt-4 flex items-center gap-4 text-sm">
-                {caseStudySlugs.has(p.slug) && (
-                  <a href={`${base}/work/${p.slug}`} class="text-[var(--color-accent)] hover:underline">{t.caseStudy} →</a>
-                )}
-                {p.repo && (
-                  <a href={p.repo} target="_blank" rel="noopener" class="text-[var(--color-accent)] hover:underline">{t.viewRepo} ↗</a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
+      <ol class="featured" style="margin-top:2.5rem">
+        {featured.map((f, i) => {
+          const to = href(f.slug);
+          return (
+            <li class="featured-item">
+              {to ? (
+                <a class="featured-row" href={to}>
+                  <span class="featured-num num">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="featured-name">{f.name[lang]}</span>
+                    <span class="featured-one" style="display:block">{f.oneLiner[lang]}</span>
+                    <span class="featured-stack" style="display:block">{f.stack.join(' · ')}</span>
+                  </span>
+                  <span class="featured-metric">{f.metric[lang]}</span>
+                </a>
+              ) : (
+                <div class="featured-row">
+                  <span class="featured-num num">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="featured-name">{f.name[lang]}</span>
+                    <span class="featured-one" style="display:block">{f.oneLiner[lang]}</span>
+                    <span class="featured-stack" style="display:block">
+                      {f.stack.join(' · ')}
+                      {f.privateRepo ? ` — ${s.privateNote}` : ''}
+                    </span>
+                  </span>
+                  <span class="featured-metric">{f.metric[lang]}</span>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div id="archive" style="margin-top:clamp(3rem,6vw,4.5rem)">
+        <div class="hero-top" style="border-bottom:0;padding-bottom:0.5rem">
+          <h3 class="h3">{s.archiveTitle}</h3>
+          <p class="label">{s.archiveNote}</p>
+        </div>
+
+        <div class="archive-bar">
+          <input
+            id="archive-search"
+            class="search-input"
+            type="search"
+            placeholder={s.search}
+            aria-label={s.search}
+            autocomplete="off"
+          />
+          <div class="filters" role="group" aria-label={lang === 'ar' ? 'تصفية حسب التخصص' : 'Filter by discipline'}>
+            <button class="filter" type="button" data-cat="all" aria-pressed="true">{s.all}</button>
+            {categories.filter((c) => c.id !== 'all').map((c) => (
+              <button class="filter" type="button" data-cat={c.id} aria-pressed="false">{c[lang]}</button>
+            ))}
+          </div>
+          <p class="archive-count" id="archive-count" aria-live="polite">{s.showing(total, total)}</p>
+        </div>
+
+        <ul class="archive" id="archive-list">
+          {archive.map((p) => {
+            const to = href(p.slug);
+            const hay = [p.name, p.stack.join(' '), p.metric?.[lang] ?? '', p.oneLiner[lang], p.categories.join(' ')].join(' ').toLowerCase();
+            return (
+              <li class="archive-row" data-cat={p.categories.join(' ')} data-search={hay}>
+                <span class="archive-name">
+                  {to ? <a href={to}>{p.name}</a> : <span>{p.name}</span>}
+                  {p.privateRepo && <span class="label" style="margin-inline-start:0.5rem">{s.privateRepo}</span>}
+                </span>
+                <span class="archive-one">{p.oneLiner[lang]}</span>
+                <span class="archive-meta">
+                  {p.metric ? p.metric[lang] : p.stack.slice(0, 2).join(' · ')}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="archive-empty" id="archive-empty" hidden>{s.empty}</p>
       </div>
     </div>
   </div>
 </section>
 
-<style is:inline set:html={filterCss}></style>
+<script define:vars={{ total }}>
+  const input = document.getElementById('archive-search');
+  const list = document.getElementById('archive-list');
+  const countEl = document.getElementById('archive-count');
+  const emptyEl = document.getElementById('archive-empty');
+  const buttons = Array.from(document.querySelectorAll('.filter'));
 
-<script define:vars={{ wrapId, groupName, lang }}>
-  const wrap = document.getElementById(wrapId);
-  if (wrap) {
-    const inputs = Array.from(wrap.querySelectorAll('input[type="radio"]'));
-    const cards = Array.from(wrap.querySelectorAll('.work-card'));
-    const out = wrap.querySelector('[data-filter-count]');
-    const total = cards.length;
-    const label = (n) => (lang === 'ar' ? `المعروض ${n} من ${total}` : `Showing ${n} of ${total}`);
-    const count = (id) =>
-      cards.filter((c) => id === 'all' || (c.dataset.categories || '').split(/\s+/).includes(id)).length;
-    const sync = () => {
-      const on = inputs.find((i) => i.checked);
-      if (out) out.textContent = label(count(on ? on.value : 'all'));
+  if (input && list && countEl) {
+    const rows = Array.from(list.querySelectorAll('.archive-row'));
+    let cat = 'all';
+
+    const apply = () => {
+      const q = (input.value || '').trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row) => {
+        const text = row.getAttribute('data-search') || '';
+        const cats = (row.getAttribute('data-cat') || '').split(/\s+/);
+        const okCat = cat === 'all' || cats.includes(cat);
+        const okText = !q || text.includes(q);
+        const on = okCat && okText;
+        row.toggleAttribute('hidden', !on);
+        if (on) shown++;
+      });
+      countEl.textContent = `${shown} of ${total}`;
+      if (emptyEl) emptyEl.toggleAttribute('hidden', shown !== 0);
     };
-    const wanted = new URLSearchParams(window.location.search).get('cat');
-    if (wanted) {
-      const input = inputs.find((i) => i.value === wanted);
-      if (input) input.checked = true;
-    }
-    inputs.forEach((i) =>
-      i.addEventListener('change', () => {
-        if (!i.checked) return;
+
+    input.addEventListener('input', apply);
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        cat = b.getAttribute('data-cat') || 'all';
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         const url = new URL(window.location.href);
-        if (i.value === 'all') url.searchParams.delete('cat');
-        else url.searchParams.set('cat', i.value);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
         history.replaceState(null, '', url);
-        sync();
+        apply();
       })
     );
-    sync();
+
+    const wanted = new URLSearchParams(window.location.search).get('cat');
+    const preset = wanted && buttons.find((b) => b.getAttribute('data-cat') === wanted);
+    if (preset) {
+      cat = wanted;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === preset)));
+    }
+    apply();
   }
 </script>

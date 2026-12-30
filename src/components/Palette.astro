@@ -1,0 +1,122 @@
+---
+import { featured, projects, ui, type Lang } from '../data/content';
+import { caseStudies } from '../data/caseStudies';
+
+interface Props {
+  lang: Lang;
+  t: (typeof import('../data/content').ui)['en'];
+}
+const { lang, t } = Astro.props;
+const base = lang === 'ar' ? '/ar' : '';
+const studySlugs = new Set(caseStudies.map((c) => c.slug));
+
+type Item = { label: string; href: string; kind: string; group: string };
+const items: Item[] = [
+  { label: t.nav.work, href: `${base}/#work`, kind: 'section', group: t.palette.sections },
+  { label: t.nav.about, href: `${base}/#about`, kind: 'section', group: t.palette.sections },
+  { label: t.nav.skills, href: `${base}/#skills`, kind: 'section', group: t.palette.sections },
+  { label: t.nav.contact, href: `${base}/#contact`, kind: 'section', group: t.palette.sections },
+  ...featured.map((f) => ({
+    label: f.name[lang],
+    href: studySlugs.has(f.slug) ? `${base}/work/${f.slug}` : (f.repo ?? `${base}/#work`),
+    kind: 'project',
+    group: t.palette.projects,
+  })),
+  ...projects
+    .filter((p) => !featured.some((f) => f.slug === p.slug))
+    .map((p) => ({
+      label: p.name,
+      href: studySlugs.has(p.slug) ? `${base}/work/${p.slug}` : (p.repo ?? `${base}/#work`),
+      kind: 'project',
+      group: t.palette.projects,
+    })),
+];
+---
+<div class="palette-dialog" id="palette" hidden>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label={t.palette.open}>
+    <input
+      id="palette-input"
+      class="palette-input"
+      type="text"
+      placeholder={t.palette.placeholder}
+      aria-label={t.palette.placeholder}
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label={t.palette.open}></ul>
+    <div class="palette-hint"><span>{t.palette.hint}</span></div>
+  </div>
+</div>
+
+<script define:vars={{ items, emptyText: t.palette.empty }}>
+  const dialog = document.getElementById('palette');
+  const input = document.getElementById('palette-input');
+  const list = document.getElementById('palette-list');
+  let active = 0;
+  let shown = [];
+  let lastFocus = null;
+
+  const normalize = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+
+  const render = () => {
+    const q = normalize((input.value || '').trim());
+    shown = items.filter((it) => !q || normalize(it.label).includes(q) || normalize(it.group).includes(q));
+    active = Math.min(active, Math.max(shown.length - 1, 0));
+    list.innerHTML = '';
+    if (!shown.length) {
+      const li = document.createElement('li');
+      li.className = 'palette-item';
+      li.textContent = emptyText;
+      list.appendChild(li);
+      return;
+    }
+    shown.forEach((it, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'palette-item';
+      a.href = it.href;
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', String(i === active));
+      a.innerHTML = '<span></span><span class="kind"></span>';
+      a.firstChild.textContent = it.label;
+      a.lastChild.textContent = it.group;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    dialog.hidden = false;
+    input.value = '';
+    active = 0;
+    render();
+    input.focus();
+  };
+  const close = () => {
+    dialog.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-palette-open]').forEach((b) => b.addEventListener('click', open));
+
+  document.addEventListener('keydown', (e) => {
+    const isOpen = !dialog.hidden;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      isOpen ? close() : open();
+      return;
+    }
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, shown.length - 1); render(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+    if (e.key === 'Enter') {
+      const target = list.querySelectorAll('.palette-item')[active];
+      if (target && target.href) { e.preventDefault(); window.location.href = target.href; }
+    }
+  });
+
+  input?.addEventListener('input', () => { active = 0; render(); });
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+</script>

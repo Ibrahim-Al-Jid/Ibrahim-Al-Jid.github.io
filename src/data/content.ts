@@ -1,5 +1,4 @@
 // Single source of truth for site copy, EN + AR.
-// Anything wrapped like ⟦PENDING: ...⟧ waits on Ibrahim's answer and must not ship.
 
 export type Lang = 'en' | 'ar';
 
@@ -9,122 +8,116 @@ export const profile = {
   email: 'ihamdy1552005@gmail.com',
   github: 'https://github.com/Ibrahim-Al-Jid',
   linkedin: 'https://www.linkedin.com/in/ibrahim-al-jid',
-  whatsapp: '', // ⟦PENDING: phone on site yes/no⟧
   avatar: '/assets/avatar.png',
-  cvBase: '/cv', // per-track PDFs land here: /cv/ibrahim-hamdy-<track>.pdf ⟦PENDING: tracks⟧
+  cvBase: '/cv',
 };
 
 export const hero = {
   en: {
-    eyebrow: 'AI Engineer · Cairo, Egypt',
-    titleA: 'I build AI agents',
-    titleB: 'and the production software around them.',
-    sub: 'Final-year student at the Faculty of Computers and Information, Helwan National University. Multi-agent systems, full-stack products, and machine learning with honest, measured results.',
-    ctaWork: 'View my work',
-    ctaCv: 'Download CV',
-    ctaGithub: 'GitHub',
+    kicker: 'Ibrahim Hamdy · AI engineer · Cairo',
+    titleA: 'I build agent systems, then ',
+    titleEm: 'measure',
+    titleB: ' what they actually do.',
+    lede:
+      'Final-year computer science student in Cairo. I take LLM systems from orchestration to the API, the schema, the client and the Docker file, and I publish the evaluation numbers, including the ones that came out flat.',
+    ctaWork: 'Selected work',
+    ctaEmail: 'Email me',
+    facts: [
+      { k: 'Based in', v: 'Cairo, Egypt' },
+      { k: 'Studying', v: 'B.Sc. Data Science, Helwan National University, 2027' },
+      { k: 'Building now', v: 'Basira, multi-agent security review' },
+      { k: 'Open to', v: 'Internships, junior roles' },
+    ],
   },
   ar: {
-    eyebrow: 'مهندس ذكاء اصطناعي · القاهرة، مصر',
-    titleA: 'أبني وكلاء ذكاء اصطناعي',
-    titleB: 'والبرمجيات الإنتاجية التي تعمل حولهم.',
-    sub: 'طالب سنة نهائية بكلية الحاسبات والمعلومات، جامعة حلوان الأهلية. أنظمة متعددة الوكلاء، منتجات متكاملة، وتعلم آلي بنتائج مقاسة بصدق.',
-    ctaWork: 'شاهد أعمالي',
-    ctaCv: 'حمّل السيرة الذاتية',
-    ctaGithub: 'جيت هاب',
+    kicker: 'إبراهيم حمدي · مهندس ذكاء اصطناعي · القاهرة',
+    titleA: 'أبني أنظمة وكلاء، ثم ',
+    titleEm: 'أقيس',
+    titleB: ' ما تفعله فعلًا.',
+    lede:
+      'طالب سنة أخيرة في علوم الحاسب بالقاهرة. آخذ أنظمة النماذج اللغوية من التنسيق إلى الواجهة البرمجية وقاعدة البيانات وتطبيق العميل وملف Docker، وأنشر أرقام التقييم كما هي، بما فيها التي جاءت ضعيفة.',
+    ctaWork: 'أعمال مختارة',
+    ctaEmail: 'راسلني',
+    facts: [
+      { k: 'المقر', v: 'القاهرة، مصر' },
+      { k: 'الدراسة', v: 'بكالوريوس علوم البيانات، جامعة حلوان الأهلية، 2027' },
+      { k: 'أعمل الآن على', v: 'بصيرة، مراجعة أمنية متعددة الوكلاء' },
+      { k: 'متاح لـ', v: 'التدريب والوظائف المبتدئة' },
+    ],
   },
 };
 
-export type AgentCard = {
+export type Featured = {
   slug: string;
-  image: string;
-  name: string;
-  nameAr: string;
-  badge?: { en: string; ar: string };
-  privateRepo?: boolean;
-  repo?: string;
-  tagline: { en: string; ar: string };
-  points: { en: string; ar: string }[];
+  name: { en: string; ar: string };
+  oneLiner: { en: string; ar: string };
+  metric: { en: string; ar: string };
   stack: string[];
-  metrics: { value: number; suffix: string; label: { en: string; ar: string }; decimals?: number }[];
+  repo?: string;
+  privateRepo?: boolean;
+  caseStudy: boolean;
 };
 
-export const agents: AgentCard[] = [
+export const featured: Featured[] = [
   {
     slug: 'basira',
-    image: '/assets/projects/basira.svg',
-    name: 'Basira',
-    nameAr: 'بصيرة',
-    badge: { en: 'Flagship project', ar: 'المشروع الرئيسي' },
-    repo: 'https://github.com/Ibrahim-Al-Jid/Basira',
-    tagline: {
-      en: 'Multi-agent security review for web projects',
-      ar: 'مراجعة أمنية متعددة الوكلاء لمشاريع الويب',
+    name: { en: 'Basira', ar: 'بصيرة' },
+    oneLiner: {
+      en: 'Multi-agent security review of web projects: five LangGraph roles, a 114-check catalog, bilingual reports.',
+      ar: 'مراجعة أمنية متعددة الوكلاء لمشاريع الويب: خمسة أدوار LangGraph وكتالوج من 114 فحصًا وتقارير بلغتين.',
     },
-    points: [
-      { en: 'Five LangGraph agent roles run a catalog of 114 defensive checks; 44 of 75 documented vulnerability subdomains are covered, and the 31 gaps are listed', ar: 'خمسة أدوار وكلاء LangGraph تنفذ كتالوجًا من 114 فحصًا دفاعيًا؛ تغطي 44 من 75 نوعًا فرعيًا موثقًا من الثغرات، والفجوات الـ31 الباقية مدرجة صراحة' },
-      { en: 'Bilingual reports in Arabic and English with redacted evidence, line numbers and fixes, exported as HTML, JSON and PDF', ar: 'تقارير ثنائية اللغة بالعربية والإنجليزية بأدلة محجوبة البيانات الحساسة وأرقام الأسطر والإصلاحات، بتصدير HTML وJSON وPDF' },
-      { en: 'Scans six input types: repository ZIP, HTML, HAR, OpenAPI, configuration and saved ZAP reports', ar: 'يفحص ستة أنواع من المدخلات: ZIP للمستودع وHTML وHAR وOpenAPI وملفات الإعدادات وتقارير ZAP المحفوظة' },
-      { en: 'Model enrichment is optional; the scan completes with local analysis if the provider is down', ar: 'إثراء النموذج اختياري؛ ويكتمل الفحص بالتحليل المحلي إذا تعطل المزود' },
-    ],
+    metric: { en: '61.5% recall on a 13-file DVWA sample (development score)', ar: 'استدعاء 61.5% على عينة DVWA من 13 ملفًا (درجة تطوير)' },
     stack: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'React'],
-    metrics: [
-      { value: 61.5, suffix: '%', decimals: 1, label: { en: 'recall on a 13-file DVWA sample, development score (5 of 13 clean files flagged by the one-agent run)', ar: 'استدعاء على عينة DVWA من 13 ملفًا، درجة تطوير (الوكيل الواحد أشار خطأ إلى 5 من 13 ملفًا سليمًا)' } },
-      { value: 114, suffix: '', label: { en: 'defensive checks in the catalog', ar: 'فحصًا دفاعيًا في الكتالوج' } },
-      { value: 617, suffix: '', label: { en: 'backend tests passed in a local run on 28 Nov 2026 (24 skipped)', ar: 'اختبارًا خلفيًا نجح في تشغيل محلي بتاريخ 28 نوفمبر 2026 (24 متخطى)' } },
-    ],
+    repo: 'https://github.com/Ibrahim-Al-Jid/Basira',
+    caseStudy: true,
   },
   {
-    slug: 'warsha',
-    image: '/assets/projects/warsha.svg',
-    name: 'Warsha',
-    nameAr: 'ورشة',
-    badge: { en: 'Private repo', ar: 'مستودع خاص' },
+    slug: 'tracex',
+    name: { en: 'TraceX', ar: 'TraceX' },
+    oneLiner: {
+      en: 'Evidence-first security review of source code: every finding points at the file, line and digest behind it.',
+      ar: 'مراجعة أمنية للكود المصدري تقوم على الأدلة: كل نتيجة تشير إلى الملف والسطر والبصمة التي بُنيت عليها.',
+    },
+    metric: { en: 'Phases 1 and 2 delivered · 3 and 4 specified', ar: 'المرحلتان 1 و2 مسلّمتان · 3 و4 موصوفتان' },
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Docker'],
+    repo: 'https://github.com/Ibrahim-Al-Jid/tracex',
+    caseStudy: false,
+  },
+  {
+    slug: 'targo',
+    name: { en: 'Targo', ar: 'Targo' },
+    oneLiner: {
+      en: 'Field-sales platform: promoter and supervisor apps, a supervisor web app and an Arabic owner console over one API.',
+      ar: 'منصة مبيعات ميدانية: تطبيقا المندوب والمشرف، وتطبيق ويب للمشرف، ولوحة مالك عربية على واجهة برمجية واحدة.',
+    },
+    metric: { en: '132 API test files in CI', ar: '132 ملف اختبار للـAPI في الـCI' },
+    stack: ['Expo', 'React Native', 'Express', 'Prisma', 'PostgreSQL'],
     privateRepo: true,
-    tagline: {
-      en: 'A software company staffed entirely by AI agents',
-      ar: 'شركة برمجيات يديرها وكلاء ذكاء اصطناعي بالكامل',
-    },
-    points: [
-      { en: 'Role-based agents (CEO, engineers, reviewers, QA) take one idea to a tested pull request', ar: 'وكلاء بأدوار (مدير، مهندسون، مراجعون، جودة) يحولون الفكرة إلى طلب دمج مُختبَر' },
-      { en: 'Rules in code: permissions, budgets and review gates enforced by the system, never asked in prompts', ar: 'القواعد في الكود: الصلاحيات والميزانيات وبوابات المراجعة يفرضها النظام لا النصوص' },
-      { en: 'OpenRouter free-model integration is written and unit-tested with a fake transport; a live model call is not yet verified. A deterministic fallback keeps the loop running', ar: 'تكامل نماذج OpenRouter المجانية مكتوب ومختبر بنقل وهمي؛ ولم يُتحقق بعد من نداء حي لنموذج. وبديل حتمي يبقي الدورة تعمل' },
-      { en: 'Live 3D office UI, event-sourced engine, bilingual PDF/JSON reports', ar: 'واجهة مكتب ثلاثية الأبعاد حية، محرك قائم على الأحداث، تقارير PDF/JSON بالعربية والإنجليزية' },
-    ],
-    stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'React', 'Docker'],
-    metrics: [
-      { value: 8, suffix: '', label: { en: 'database migrations in the schema', ar: 'ترحيلات قاعدة بيانات في المخطط' } },
-    ],
+    caseStudy: false,
   },
   {
-    slug: 'data-analysis-agent',
-    image: '/assets/projects/data-analysis-agent.svg',
-    name: 'Data Analysis Agent',
-    nameAr: 'وكيل تحليل البيانات',
-    repo: 'https://github.com/Ibrahim-Al-Jid/Data-Analysis-Agent',
-    tagline: {
-      en: 'Chat with your CSV, an AI analyst whose every number comes from a real Pandas tool result',
-      ar: 'تحدث مع ملف CSV الخاص بك، محلل ذكي كل رقم فيه ناتج عن أداة Pandas حقيقية',
+    slug: 'fraud',
+    name: { en: 'Credit Card Fraud Detection', ar: 'كشف الاحتيال في البطاقات' },
+    oneLiner: {
+      en: 'Fraud detection on 283k real transactions with a 0.17% fraud rate and a chronological split.',
+      ar: 'كشف احتيال على 283 ألف معاملة حقيقية بنسبة احتيال 0.17% وتقسيم زمني.',
     },
-    points: [
-      { en: 'No invented figures: the model must call tools and quote their output', ar: 'لا أرقام مخترعة: النموذج ملزم باستدعاء الأدوات واقتباس مخرجاتها' },
-    ],
-    stack: ['FastAPI', 'React', 'Pandas'],
-    metrics: [],
+    metric: { en: 'PR-AUC 0.803 · 76% recall at 0.8 precision', ar: 'PR-AUC 0.803 · استدعاء 76% عند دقة 0.8' },
+    stack: ['LightGBM', 'scikit-learn'],
+    repo: 'https://github.com/Ibrahim-Al-Jid/credit-card-fraud-detection',
+    caseStudy: true,
   },
   {
-    slug: 'remindly-agent',
-    image: '/assets/projects/remindly-agent.svg',
-    name: 'ReMindly Agent',
-    nameAr: 'وكيل ReMindly',
-    repo: 'https://github.com/Ibrahim-Al-Jid/ReMindly-Agent',
-    tagline: {
-      en: 'Turns raw notes and explanations into structured Markdown, with streaming, validation and a quality review step',
-      ar: 'يحول الملاحظات الخام إلى Markdown منظم، مع بث مباشر وتحقق وخطوة مراجعة جودة',
+    slug: 'trendora',
+    name: { en: 'Trendora Control Center', ar: 'Trendora Control Center' },
+    oneLiner: {
+      en: 'Full-stack e-commerce platform with English and Arabic documentation and a control centre for operations.',
+      ar: 'منصة تجارة إلكترونية متكاملة بتوثيق عربي وإنجليزي ولوحة تحكم للعمليات.',
     },
-    points: [],
-    stack: ['FastAPI'],
-    metrics: [],
+    metric: { en: '131 tests', ar: '131 اختبارًا' },
+    stack: ['FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript'],
+    repo: 'https://github.com/Ibrahim-Al-Jid/Trendora-Control-Center',
+    caseStudy: true,
   },
 ];
 
@@ -166,6 +159,9 @@ export const categories: { id: Category | 'all'; en: string; ar: string }[] = [
 ];
 
 export const projects: Project[] = [
+  { slug: 'warsha', image: '', name: 'Warsha', privateRepo: true, categories: ['ai-agents'],
+    oneLiner: { en: 'A software company staffed entirely by AI agents: role-based agents take one idea to a tested pull request', ar: 'شركة برمجيات يديرها وكلاء ذكاء اصطناعي: وكلاء بأدوار يحوّلون الفكرة إلى طلب دمج مختبَر' },
+    metric: { en: '8 migrations · rules enforced in code', ar: '8 ترحيلات · قواعد مفروضة في الكود' }, stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'React', 'Docker'] },
   { slug: 'margin-radar', image: '/assets/projects/margin-radar.svg', name: 'Margin Radar', repo: 'https://github.com/Ibrahim-Al-Jid/margin-radar', categories: ['data-analysis'],
     oneLiner: { en: 'Reads a real Olist catalog and finds the products where freight outweighs the price, with the price each one needs to stop losing money', ar: 'يقرأ كتالوج أوليست الحقيقي ويكشف المنتجات التي يتجاوز فيها الشحن السعر، والسعر الذي يحتاجه كل منها ليتوقف عن الخسارة' },
     metric: { en: '1,201 products lose money; R$16,708 recoverable', ar: '1,201 منتجًا خاسر، و16,708 ريالًا برازيليًا قابلة للاسترداد' }, stack: ['Python', 'pandas', 'Olist'] },
@@ -253,8 +249,6 @@ export const projects: Project[] = [
     metric: { en: '5 projects', ar: '5 مشاريع' }, stack: ['Power BI', 'DAX'] },
   { slug: 'covid', image: '/assets/projects/covid.webp', name: 'COVID-19 Global Analysis', repo: 'https://github.com/Ibrahim-Al-Jid/covid19-global-analysis', categories: ['data-analysis', 'bi'],
     oneLiner: { en: '210 countries: Lasso/RFE, hypothesis tests, PCA, Power BI dashboard', ar: '210 دول: Lasso/RFE واختبارات فرضيات وPCA ولوحة Power BI' }, stack: ['Python', 'Power BI'] },
-  { slug: 'datagent', image: '/assets/projects/datagent.svg', name: 'Data Analysis Agent', repo: 'https://github.com/Ibrahim-Al-Jid/Data-Analysis-Agent', categories: ['ai-agents', 'data-analysis'],
-    oneLiner: { en: 'Chat with a CSV; every number from a real Pandas tool result', ar: 'تحدث مع CSV؛ كل رقم من نتيجة أداة Pandas حقيقية' }, stack: ['FastAPI', 'Pandas'] },
   { slug: 'oracle', image: '/assets/projects/oracle.svg', name: 'Oracle University Database', repo: 'https://github.com/Ibrahim-Al-Jid/oracle-university-database', categories: ['databases'],
     oneLiner: { en: 'Oracle XE registration DB: triggers, auto grading, least-privilege users', ar: 'قاعدة تسجيل Oracle XE: مشغلات وتقييم تلقائي ومستخدمون بأقل صلاحية' },
     metric: { en: '30 self-checking tests', ar: '30 اختبارًا ذاتي التحقق' }, stack: ['PL/SQL', 'Oracle XE'] },
@@ -268,100 +262,176 @@ export const projects: Project[] = [
     oneLiner: { en: 'Ten classics with optimized solutions, complexity analysis, unit tests', ar: 'عشر مسائل كلاسيكية بحلول محسنة وتحليل تعقيد واختبارات وحدة' }, stack: ['Python'] },
 ];
 
-export const skills: { group: { en: string; ar: string }; items: string[] }[] = [
-  { group: { en: 'Languages', ar: 'لغات البرمجة' }, items: ['Python', 'TypeScript / JavaScript', 'SQL (PostgreSQL, Oracle, T-SQL)', 'PL/pgSQL'] },
-  { group: { en: 'AI & agents', ar: 'الذكاء الاصطناعي والوكلاء' }, items: ['LangGraph', 'Multi-agent orchestration', 'LLM tool use', 'RAG / pgvector', 'OpenRouter'] },
-  { group: { en: 'Data & ML', ar: 'البيانات وتعلم الآلة' }, items: ['pandas', 'NumPy', 'scikit-learn', 'LightGBM', 'XGBoost', 'SHAP', 'lifelines', 'Jupyter'] },
-  { group: { en: 'Web', ar: 'الويب' }, items: ['FastAPI', 'React', 'Vite', 'Node.js / Express', 'Prisma', 'Tailwind', 'React Native / Expo'] },
-  { group: { en: 'Infrastructure', ar: 'البنية التحتية' }, items: ['Docker', 'nginx', 'GitHub Actions', 'Redis'] },
-  { group: { en: 'BI & fundamentals', ar: 'ذكاء الأعمال والأساسيات' }, items: ['Power BI (DAX)', 'Statistics', 'Evaluation design', 'Database design', 'RBAC / MLS', 'Networks'] },
+
+export const skills: { group: { en: string; ar: string }; note: { en: string; ar: string } }[] = [
+  {
+    group: { en: 'Agent systems', ar: 'أنظمة الوكلاء' },
+    note: { en: 'LangGraph · multi-agent orchestration · tool use · RAG on pgvector · OpenRouter, OpenAI, Anthropic', ar: 'LangGraph · تنسيق متعدد الوكلاء · استدعاء الأدوات · RAG على pgvector · OpenRouter وOpenAI وAnthropic' },
+  },
+  {
+    group: { en: 'Backend', ar: 'الواجهة الخلفية' },
+    note: { en: 'Python · FastAPI · PostgreSQL · Prisma · Express · Redis · Docker · nginx', ar: 'Python · FastAPI · PostgreSQL · Prisma · Express · Redis · Docker · nginx' },
+  },
+  {
+    group: { en: 'Front end', ar: 'الواجهة الأمامية' },
+    note: { en: 'TypeScript · React · Vite · Tailwind · React Native and Expo', ar: 'TypeScript · React · Vite · Tailwind · React Native وExpo' },
+  },
+  {
+    group: { en: 'Machine learning', ar: 'تعلم الآلة' },
+    note: { en: 'scikit-learn · LightGBM · XGBoost · SHAP · lifelines · pandas and NumPy · leakage and baseline discipline', ar: 'scikit-learn · LightGBM · XGBoost · SHAP · lifelines · pandas وNumPy · ضبط التسريب وخطوط الأساس' },
+  },
+  {
+    group: { en: 'Data and BI', ar: 'البيانات وذكاء الأعمال' },
+    note: { en: 'SQL across PostgreSQL, Oracle and T-SQL · Power BI and DAX · Kafka, NiFi, Spark', ar: 'SQL على PostgreSQL وOracle وT-SQL · Power BI وDAX · Kafka وNiFi وSpark' },
+  },
+  {
+    group: { en: 'Systems and security', ar: 'الأنظمة والأمان' },
+    note: { en: 'RBAC and MLS design · database security · network design · GitHub Actions', ar: 'تصميم RBAC وMLS · أمن قواعد البيانات · تصميم الشبكات · GitHub Actions' },
+  },
 ];
 
-export const journey: { year: { en: string; ar: string }; title: { en: string; ar: string }; text: { en: string; ar: string } }[] = [
-  {
-    year: { en: '2023', ar: '2023' },
-    title: { en: 'Started at Helwan National University', ar: 'البداية في جامعة حلوان الأهلية' },
-    text: { en: 'Started at the Faculty of Computers and Information.', ar: 'بدأت الدراسة بكلية الحاسبات والمعلومات.' },
-  },
-  // ⟦PENDING: ITI entry, status and track⟧
-  {
-    year: { en: '2026', ar: '2026' },
-    title: { en: 'Machine learning portfolio', ar: 'محفظة تعلم الآلة' },
-    text: { en: 'Ten end-to-end ML projects, each with honest evaluation, bilingual docs and reproducible results.', ar: 'عشرة مشاريع تعلم آلي متكاملة، كل منها بتقييم صادق وتوثيق ثنائي اللغة ونتائج قابلة لإعادة الإنتاج.' },
-  },
-  {
-    year: { en: '2026', ar: '2026' },
-    title: { en: 'Basira, multi-agent security review', ar: 'بصيرة، مراجعة أمنية متعددة الوكلاء' },
-    text: { en: 'Multi-agent security review of web projects, measured honestly on real vulnerable targets.', ar: 'مراجعة أمنية متعددة الوكلاء لمشاريع الويب، مقاسة بصدق على أهداف حقيقية معرضة للثغرات.' },
-  },
-  {
-    year: { en: '2027', ar: '2027' },
-    title: { en: 'Expected graduation', ar: 'التخرج المتوقع' },
-    text: { en: 'GPA 3.0 (very good). Open to opportunities.', ar: 'بمعدل تراكمي 3.0 (جيد جدًا). متاح للفرص.' },
-  },
+export const history: { year: string; text: { en: string; ar: string } }[] = [
+  { year: '2023', text: { en: 'Started a B.Sc. in Data Science at Helwan National University.', ar: 'بدأت بكالوريوس علوم البيانات في جامعة حلوان الأهلية.' } },
+  { year: '2026', text: { en: 'Ten end-to-end machine learning projects, each with a baseline, a split and a written result.', ar: 'عشرة مشاريع تعلم آلي متكاملة، لكل منها خط أساس وتقسيم ونتيجة مكتوبة.' } },
+  { year: '2026', text: { en: 'Basira: a five-agent security review, evaluated on DVWA and published with its gaps listed.', ar: 'بصيرة: مراجعة أمنية بخمسة وكلاء، قُيّمت على DVWA ونُشرت بفجواتها.' } },
+  { year: '2027', text: { en: 'Expected graduation. GPA 3.0 (very good).', ar: 'التخرج المتوقع. معدل 3.0 (جيد جدًا).' } },
 ];
 
 export const ui = {
   en: {
-    nav: { work: 'Work', agents: 'AI Agents', about: 'About', skills: 'Skills', journey: 'Journey', contact: 'Contact' },
-    sections: {
-      agents: { eyebrow: 'Flagship work', title: 'AI agents that do real work', sub: 'Not chat boxes: agents that plan, call tools, keep state, and pass review gates before anything ships.' },
-      work: { eyebrow: 'Selected work', title: 'Projects with receipts', sub: 'Every number below is measured and reproducible. Where models tie, the README says so.' },
-      about: { eyebrow: 'About', title: 'The human behind the repos' },
-      skills: { eyebrow: 'Skills', title: 'What I can be interviewed on' },
-      journey: { eyebrow: 'Journey', title: 'How we got here' },
-      contact: { eyebrow: 'Contact', title: 'Let us build something honest', sub: 'Open to internships, junior roles and collaborations. Fastest reply by email.' },
+    nav: { work: 'Work', about: 'About', skills: 'Skills', contact: 'Contact' },
+    work: {
+      index: '01 — Work',
+      title: 'Five projects, and an archive of the rest.',
+      sub: 'Every number here comes from a run I can point at. Where a result is provisional or a phase is unfinished, the line says so.',
+      archiveTitle: 'The archive',
+      archiveNote: 'Thirty-two more repositories, grouped by what they are.',
+      search: 'Search projects, stacks, metrics',
+      all: 'All',
+      showing: (n: number, total: number) => `${n} of ${total}`,
+      empty: 'Nothing matches that. Try a stack name or clear the filter.',
+      caseStudy: 'Case study',
+      repo: 'Repository',
+      privateRepo: 'Private',
+      privateNote: 'Architecture walkthrough on request',
+      readCase: 'Read the case study',
     },
-    aboutParas: [
-      'I am Ibrahim Hamdy, a final-year student at the Faculty of Computers and Information, Helwan National University, graduating 2027.',
-      'I design systems where LLMs are software components, not chat boxes: agents that plan, call tools, keep state, and get checked by tests and review gates before anything ships. My work covers the whole product: orchestration, the API behind it, the database schema, the client, and the Docker setup that runs it.',
-      'I care about architecture that is documented, tested, and honest about what is finished.',
-    ],
-    howIWork: [
-      'Architecture first: a living document and written decisions per project',
-      'Rules in code, not in prompts: permissions, budgets, review gates enforced by the system',
-      'Tested and documented: automated tests, with each project stating what was and was not run',
-      'Honest evaluation: baselines, confidence intervals, and leaks measured and removed',
-      'Bilingual: English and Arabic interfaces and docs with proper RTL',
-    ],
-    privateNote: 'Private repo. Architecture walkthrough available on request.',
-    viewRepo: 'Repository',
-    caseStudy: 'Case study',
-    footer: 'Designed and built by Ibrahim Hamdy',
+    about: {
+      index: '02 — About',
+      title: 'How I work.',
+      paras: [
+        'I am Ibrahim Hamdy, a final-year Data Science student at Helwan National University in Cairo, graduating in 2027.',
+        'I build systems where a language model is one component among several: it plans, calls tools, keeps state, and gets checked by tests and review gates before anything ships. That means the orchestration, the API behind it, the schema, the client and the container that runs it.',
+        'I would rather publish a flat result than a flattering one. Basira found none of thirteen vulnerable DVWA files with static checks alone; that number is on the site and in the repository, next to the fix plan.',
+      ],
+      principles: [
+        'Architecture first: a living document and written decisions per project.',
+        'Rules in code, not in prompts: permissions, budgets and review gates are enforced by the system.',
+        'Tests and CI on every commit, with each project stating what was and was not run.',
+        'Baselines and confidence intervals, and leaks measured and removed.',
+        'English and Arabic interfaces, with RTL handled properly.',
+      ],
+      historyTitle: 'Timeline',
+    },
+    skills: { index: '03 — Stack', title: 'What I work with.', sub: 'The tools I have shipped with, grouped by the part of the product they belong to.' },
+    contact: {
+      index: '04 — Contact',
+      title: 'Open to internships and junior roles.',
+      sub: 'Email is the fastest route. I answer within a day.',
+      cvTitle: 'CV',
+      cvNote: 'A master CV and four tailored variants.',
+      downloads: 'PDF',
+    },
+    footer: 'Built and maintained by Ibrahim Hamdy',
     langToggle: 'العربية',
+    langToggleLang: 'ar',
     menuLabel: 'Menu',
-    cvSection: { title: 'CV downloads', note: 'A master CV plus tailored variants for each job track.', download: 'Download PDF' },
-    experienceNote: '', // ⟦PENDING: experience⟧
+    palette: {
+      open: 'Search',
+      placeholder: 'Jump to a project, section or case study',
+      sections: 'Sections',
+      projects: 'Projects',
+      studies: 'Case studies',
+      hint: '↑↓ to move · Enter to open · Esc to close',
+      empty: 'No match',
+    },
+    cs: {
+      contents: 'Contents',
+      back: 'All work',
+      prev: 'Previous',
+      next: 'Next',
+      copy: 'Copy link',
+      copied: 'Copied',
+      stack: 'Stack',
+      repo: 'Repository',
+    },
   },
   ar: {
-    nav: { work: 'الأعمال', agents: 'وكلاء الذكاء', about: 'نبذة', skills: 'المهارات', journey: 'المسيرة', contact: 'تواصل' },
-    sections: {
-      agents: { eyebrow: 'العمل الرئيسي', title: 'وكلاء ذكاء اصطناعي يؤدون عملًا حقيقيًا', sub: 'ليست صناديق محادثة: وكلاء يخططون ويستدعون الأدوات ويحتفظون بالحالة ويجتازون بوابات المراجعة قبل شحن أي شيء.' },
-      work: { eyebrow: 'مختارات الأعمال', title: 'مشاريع بأدلة', sub: 'كل رقم أدناه مقاس وقابل لإعادة الإنتاج. وعندما تتعادل النماذج، يذكر الملف ذلك صراحة.' },
-      about: { eyebrow: 'نبذة', title: 'الإنسان خلف المستودعات' },
-      skills: { eyebrow: 'المهارات', title: 'ما يمكن اختباري فيه' },
-      journey: { eyebrow: 'المسيرة', title: 'كيف وصلنا هنا' },
-      contact: { eyebrow: 'تواصل', title: 'لنبنِ شيئًا صادقًا', sub: 'متاح للتدريب والوظائف المبتدئة والتعاون. أسرع رد عبر البريد.' },
+    nav: { work: 'الأعمال', about: 'نبذة', skills: 'المهارات', contact: 'تواصل' },
+    work: {
+      index: '01 — الأعمال',
+      title: 'خمسة مشاريع، وأرشيف للبقية.',
+      sub: 'كل رقم هنا من تشغيل أستطيع الإشارة إليه. وحين تكون النتيجة مؤقتة أو المرحلة غير مكتملة، يذكر السطر ذلك.',
+      archiveTitle: 'الأرشيف',
+      archiveNote: 'اثنان وثلاثون مستودعًا آخر، مرتبة حسب نوعها.',
+      search: 'ابحث في المشاريع والتقنيات والأرقام',
+      all: 'الكل',
+      showing: (n: number, total: number) => `${n} من ${total}`,
+      empty: 'لا شيء يطابق هذا. جرّب اسم تقنية أو امسح التصفية.',
+      caseStudy: 'دراسة حالة',
+      repo: 'المستودع',
+      privateRepo: 'خاص',
+      privateNote: 'جولة في المعمارية عند الطلب',
+      readCase: 'اقرأ دراسة الحالة',
     },
-    aboutParas: [
-      'أنا إبراهيم حمدي، طالب في السنة النهائية بكلية الحاسبات والمعلومات، جامعة حلوان الأهلية، تخرج 2027.',
-      'أصمم أنظمة تكون فيها النماذج اللغوية مكونات برمجية لا صناديق محادثة: وكلاء يخططون ويستدعون الأدوات ويحتفظون بالحالة وتفحصهم الاختبارات وبوابات المراجعة قبل شحن أي شيء. يغطي عملي المنتج كاملًا: التنسيق والواجهة البرمجية ومخطط قاعدة البيانات وتطبيق العميل وإعداد Docker الذي يشغله.',
-      'أهتم بمعمارية موثقة ومختبرة وصادقة بشأن ما اكتمل فعلًا.',
-    ],
-    howIWork: [
-      'المعمارية أولًا: وثيقة حية وقرارات مكتوبة لكل مشروع',
-      'القواعد في الكود لا في النصوص: الصلاحيات والميزانيات وبوابات المراجعة يفرضها النظام',
-      'مختبَر وموثق: اختبارات آلية، وكل مشروع يذكر ما جُرّب وما لم يُجرَّب',
-      'تقييم صادق: خطوط أساس وفواصل ثقة وتسريبات تقاس وتزال',
-      'ثنائي اللغة: واجهات وتوثيق بالعربية والإنجليزية مع دعم RTL سليم',
-    ],
-    privateNote: 'مستودع خاص. جولة في المعمارية متاحة عند الطلب.',
-    viewRepo: 'المستودع',
-    caseStudy: 'دراسة حالة',
-    footer: 'صممه وبناه إبراهيم حمدي',
+    about: {
+      index: '02 — نبذة',
+      title: 'كيف أعمل.',
+      paras: [
+        'أنا إبراهيم حمدي، طالب سنة أخيرة في علوم البيانات بجامعة حلوان الأهلية في القاهرة، أتخرج في 2027.',
+        'أبني أنظمة يكون فيها النموذج اللغوي مكوّنًا بين مكونات: يخطط ويستدعي الأدوات ويحتفظ بالحالة، وتفحصه الاختبارات وبوابات المراجعة قبل شحن أي شيء. هذا يعني التنسيق والواجهة البرمجية والمخطط وتطبيق العميل والحاوية التي تشغّله.',
+        'أفضّل نشر نتيجة ضعيفة على نتيجة مجمّلة. بصيرة لم تجد أيًا من 13 ملفًا معرضًا في DVWA بالفحوص الثابتة وحدها؛ والرقم موجود على الموقع وفي المستودع، بجانب خطة الإصلاح.',
+      ],
+      principles: [
+        'المعمارية أولًا: وثيقة حية وقرارات مكتوبة لكل مشروع.',
+        'القواعد في الكود لا في النصوص: الصلاحيات والميزانيات وبوابات المراجعة يفرضها النظام.',
+        'اختبارات وCI على كل تعديل، وكل مشروع يذكر ما جُرّب وما لم يُجرَّب.',
+        'خطوط أساس وفواصل ثقة وتسريبات تُقاس وتُزال.',
+        'واجهات عربية وإنجليزية مع معالجة سليمة للاتجاه.',
+      ],
+      historyTitle: 'المسيرة',
+    },
+    skills: { index: '03 — التقنيات', title: 'ما أعمل به.', sub: 'الأدوات التي شحنت بها فعلًا، مرتبة حسب الجزء الذي تنتمي إليه في المنتج.' },
+    contact: {
+      index: '04 — تواصل',
+      title: 'متاح للتدريب والوظائف المبتدئة.',
+      sub: 'البريد أسرع طريق. أرد في غضون يوم.',
+      cvTitle: 'السيرة الذاتية',
+      cvNote: 'نسخة رئيسية وأربع نسخ مخصصة.',
+      downloads: 'PDF',
+    },
+    footer: 'بُني ويُصان بواسطة إبراهيم حمدي',
     langToggle: 'English',
+    langToggleLang: 'en',
     menuLabel: 'القائمة',
-    cvSection: { title: 'تحميل السيرة الذاتية', note: 'نسخة رئيسية ونسخ مخصصة لكل تراك وظيفي.', download: 'تحميل PDF' },
-    experienceNote: '',
+    palette: {
+      open: 'بحث',
+      placeholder: 'انتقل إلى مشروع أو قسم أو دراسة حالة',
+      sections: 'الأقسام',
+      projects: 'المشاريع',
+      studies: 'دراسات الحالة',
+      hint: '↑↓ للتنقل · Enter للفتح · Esc للإغلاق',
+      empty: 'لا نتائج',
+    },
+    cs: {
+      contents: 'المحتويات',
+      back: 'كل الأعمال',
+      prev: 'السابق',
+      next: 'التالي',
+      copy: 'انسخ الرابط',
+      copied: 'تم النسخ',
+      stack: 'التقنيات',
+      repo: 'المستودع',
+    },
   },
 } as const;
