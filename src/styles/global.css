@@ -300,6 +300,8 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 .kbd-btn:hover { color: var(--ink); border-color: var(--ink); }
+/* The ⌘K hint is for keyboards; on a phone it only crowds the header. */
+@media (max-width: 600px) { .kbd-btn { display: none; } }
 
 .lang-toggle {
   font-family: var(--mono);
