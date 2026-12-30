@@ -75,7 +75,10 @@
   --accent-soft: #f0d9cf;
   --display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: 'Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  /* Plex Mono has no Arabic, so Arabic inside a mono line fell through to a
+     generic monospace that does not join letters. Plex Arabic sits next in the
+     stack: Latin keeps the mono face, Arabic keeps its joins. */
+  --mono: 'Plex Mono', 'Plex Arabic', ui-monospace, 'SFMono-Regular', monospace;
   --t-display: clamp(2.4rem, 6.1vw, 4.9rem);
   --t-h2: clamp(1.65rem, 3.3vw, 2.5rem);
   --t-h3: clamp(1.1rem, 1.5vw, 1.3rem);
