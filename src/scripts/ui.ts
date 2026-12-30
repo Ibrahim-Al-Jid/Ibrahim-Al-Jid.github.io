@@ -74,3 +74,63 @@ if (search) {
     }
   });
 }
+
+// Copy the address instead of opening a mail client for someone who wants to
+// paste it into their own. Falls back to selecting the text if the clipboard
+// is unavailable.
+const copyEmail = document.querySelector('[data-copy-email]') as HTMLButtonElement | null;
+copyEmail?.addEventListener('click', async () => {
+  const address = copyEmail.getAttribute('data-copy-email') || '';
+  const label = copyEmail.getAttribute('data-copied') || 'Copied';
+  const original = copyEmail.textContent || '';
+  try {
+    await navigator.clipboard.writeText(address);
+    copyEmail.textContent = label;
+  } catch {
+    copyEmail.textContent = address;
+  }
+  window.setTimeout(() => {
+    copyEmail.textContent = original;
+  }, 1600);
+});
+
+// Archive preview: on a device with a real pointer, hovering a row shows what
+// the project looks like. It follows the cursor, never takes the click, and
+// does nothing at all on touch, where it would only get in the way.
+const preview = document.getElementById('row-preview');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (preview && finePointer) {
+  const img = preview.querySelector('img') as HTMLImageElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.archive-row'));
+  let raf = 0;
+  let target: { x: number; y: number } | null = null;
+  const place = () => {
+    raf = 0;
+    if (!target) return;
+    const box = preview.getBoundingClientRect();
+    const margin = 18;
+    let x = target.x + margin;
+    let y = target.y - box.height / 2;
+    if (x + box.width > window.innerWidth - margin) x = target.x - box.width - margin;
+    y = Math.min(Math.max(y, margin), window.innerHeight - box.height - margin);
+    preview.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  };
+  rows.forEach((row) => {
+    const src = row.getAttribute('data-image');
+    if (!src || !img) return;
+    row.addEventListener('pointerenter', (event) => {
+      img.src = src;
+      target = { x: event.clientX, y: event.clientY };
+      preview.classList.add('is-visible');
+      if (!raf) raf = requestAnimationFrame(place);
+    });
+    row.addEventListener('pointermove', (event) => {
+      target = { x: event.clientX, y: event.clientY };
+      if (!raf) raf = requestAnimationFrame(place);
+    });
+    row.addEventListener('pointerleave', () => {
+      target = null;
+      preview.classList.remove('is-visible');
+    });
+  });
+}

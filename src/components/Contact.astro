@@ -25,6 +25,9 @@ import { isolate } from '../lib/bdi';
 
       <p style="margin-top:2rem">
         <a class="contact-line" href={`mailto:${profile.email}`} dir="ltr">{profile.email}</a>
+        <button class="copy-email" type="button" data-copy-email={profile.email} data-copied={s.copied}>
+          {s.copyEmail}
+        </button>
       </p>
 
       <div class="hero-actions" style="margin-top:1.25rem">

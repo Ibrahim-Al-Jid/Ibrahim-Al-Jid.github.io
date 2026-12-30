@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 cv-pipeline/out/
+
+# local render checks
+.preview/

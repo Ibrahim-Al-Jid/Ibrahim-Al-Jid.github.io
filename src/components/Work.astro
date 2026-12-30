@@ -92,7 +92,7 @@ import { isolate } from '../lib/bdi';
             const to = href(p.slug);
             const hay = [p.name, p.stack.join(' '), p.metric?.[lang] ?? '', p.oneLiner[lang], p.categories.join(' ')].join(' ').toLowerCase();
             return (
-              <li class="archive-row" data-cat={p.categories.join(' ')} data-search={hay}>
+              <li class="archive-row" data-cat={p.categories.join(' ')} data-search={hay} data-image={p.image ?? ''}>
                 <span class="archive-name">
                   {to ? <a href={to}>{p.name}</a> : <span>{p.name}</span>}
                   {p.privateRepo && <span class="label" style="margin-inline-start:0.5rem">{s.privateRepo}</span>}
@@ -111,6 +111,9 @@ import { isolate } from '../lib/bdi';
           })}
         </ul>
         <p class="archive-empty" id="archive-empty" hidden>{s.empty}</p>
+        <div class="row-preview" id="row-preview" aria-hidden="true">
+          <img alt="" width="440" height="300" loading="lazy" />
+        </div>
       </div>
     </div>
   </div>
