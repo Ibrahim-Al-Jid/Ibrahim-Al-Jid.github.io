@@ -6,7 +6,9 @@ import Base from '../layouts/Base.astro';
     <p class="label">404</p>
     <h1 class="h2" style="margin-top:1rem">This page does not exist.</h1>
     <p class="prose muted" style="margin-top:0.75rem">The link may be old, or the project may have moved.</p>
-    <p style="margin-top:2rem"><a class="link" href="/">Back to the site</a></p>
-    <p dir="rtl" lang="ar" style="margin-top:2rem"><a class="link" href="/ar/">العودة إلى الموقع</a></p>
+    <p style="margin-top:2rem; display:flex; gap:1.5rem; align-items:baseline; flex-wrap:wrap">
+      <a class="link" href="/">Back to the site</a>
+      <a class="link" href="/ar/" lang="ar" dir="rtl">العودة إلى الموقع</a>
+    </p>
   </div>
 </Base>

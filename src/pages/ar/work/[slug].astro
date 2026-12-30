@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { caseStudies } from '../../../data/caseStudies';
-import { ui, projects } from '../../../data/content';
+import { ui, projects, featured } from '../../../data/content';
 
 export function getStaticPaths() {
   return caseStudies.map((c, i) => ({
@@ -14,14 +14,14 @@ const { slug } = Astro.params;
 const { prev, next } = Astro.props as { prev: any; next: any };
 const cs = caseStudies.find((c) => c.slug === slug)!;
 const t = ui.ar;
-const project = projects.find((p) => p.slug === cs.slug);
+const project = projects.find((p) => p.slug === cs.slug) ?? featured.find((p) => p.slug === cs.slug);
 const studySlugs = new Set(caseStudies.map((c) => c.slug));
 const hrefFor = (s: string) => (studySlugs.has(s) ? `/ar/work/${s}` : null);
 // Keep numeric runs LTR inside RTL prose, so "61.5%" does not print as "%61.5".
 const bdi = (m?: string) =>
   !m ? '' : m.replace(/([0-9][0-9.,]*(?:\s?%|\s?(?:CI|GB|MB))?)/g, '<bdi dir="ltr">$1</bdi>');
 ---
-<Base lang="ar" title={`${cs.titleAr} — إبراهيم حمدي`} description={cs.sections[0].body.ar}>
+<Base lang="ar" title={`${cs.titleAr} — إبراهيم حمدي`} description={project?.oneLiner.ar ?? cs.sections[0].body.ar}>
   <article class="wrap">
     <header class="cs-head">
       <a class="label" href="/ar/#work">→ {t.cs.back}</a>
@@ -40,9 +40,10 @@ const bdi = (m?: string) =>
 
     <div class="cs-body">
       <nav aria-label={t.cs.contents}>
+        <p class="label" style="margin-bottom:0.9rem">{t.cs.contents}</p>
         <ol class="cs-contents">
           {cs.sections.map((s, i) => (
-            <li><a href={`#s-${i + 1}`}>{s.heading.ar}</a></li>
+            <li><a href={`#s-${i + 1}`}><span class="num">{String(i + 1).padStart(2, '0')}</span>{s.heading.ar}</a></li>
           ))}
         </ol>
       </nav>

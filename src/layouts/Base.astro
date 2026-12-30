@@ -1,6 +1,4 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '../styles/global.css';
 import { ui, profile, type Lang } from '../data/content';
 import Nav from '../components/Nav.astro';
@@ -15,6 +13,10 @@ interface Props {
   page?: string;
 }
 const { lang, title, description } = Astro.props;
+// Search and social previews truncate: Google around 155 characters, cards
+// nearer 125. Cut on a word boundary so every page sends a whole phrase.
+const clamp = (text: string, max = 155) =>
+  text.length <= max ? text : `${text.slice(0, max).replace(/[\s,،;.]\S*$/, '')}…`;
 const t = ui[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otherLang: Lang = lang === 'en' ? 'ar' : 'en';
@@ -30,7 +32,7 @@ const otherPath =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={clamp(description)} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={otherLang} href={new URL(otherPath, Astro.site)} />
     <link rel="alternate" hreflang={lang} href={canonical} />
@@ -39,7 +41,7 @@ const otherPath =
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ibrahim Hamdy" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={clamp(description, 128)} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/assets/og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />

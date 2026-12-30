@@ -567,10 +567,12 @@ html[lang="ar"] .h3 { line-height: 1.5; letter-spacing: 0; }
 .cs-head { padding-block: clamp(2.5rem, 5vw, 4rem) 2rem; border-bottom: 1px solid var(--rule); }
 .cs-body { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem; }
 @media (min-width: 900px) { .cs-body { grid-template-columns: 12rem minmax(0, 1fr); } }
-.cs-contents { list-style: none; margin: 0; padding: 0; position: sticky; top: 6.5rem; }
-.cs-contents li { border-bottom: 1px solid var(--rule-soft); }
-.cs-contents a { display: block; padding: 0.5rem 0; font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); }
-.cs-contents a:hover { color: var(--accent); }
+/* A contents list, not a stack of form fields: the per-item rules read as
+   empty inputs, so the rail carries no rules at all. */
+.cs-contents { list-style: none; margin: 0; padding: 0; position: sticky; top: 6.5rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.cs-contents a { display: block; padding: 0.4rem 0; font-family: var(--mono); font-size: var(--t-micro); color: var(--muted); }
+.cs-contents a:hover, .cs-contents a:focus-visible { color: var(--accent); }
+.cs-contents a span { color: var(--rule); margin-inline-end: 0.6rem; }
 .cs-section + .cs-section { margin-top: 2.5rem; }
 .cs-section h2 { font-size: var(--t-small); font-family: var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
 .cs-section p { margin-top: 0.75rem; color: var(--ink-2); max-width: 62ch; }
