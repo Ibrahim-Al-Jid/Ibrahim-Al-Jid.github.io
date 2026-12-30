@@ -12,6 +12,7 @@ const cvVariants = [
   { id: 'ml-ai-engineer', en: 'ML and AI engineering', ar: 'هندسة تعلم الآلة والذكاء الاصطناعي' },
   { id: 'backend-fullstack', en: 'Backend and full stack', ar: 'الواجهات الخلفية والأنظمة المتكاملة' },
 ];
+import { isolate } from '../lib/bdi';
 ---
 <section id="contact" class="section">
   <div class="wrap split">
@@ -36,7 +37,7 @@ const cvVariants = [
       <ul class="cv-list">
         {cvVariants.map((v) => (
           <li>
-            <a class="link" href={`/cv/ibrahim-hamdy-${v.id}.pdf`} download>{v[lang]}</a>
+            <a class="link" href={`/cv/ibrahim-hamdy-${v.id}.pdf`} download set:html={isolate(v[lang])} />
             <span class="num">{s.downloads} ↓</span>
           </li>
         ))}

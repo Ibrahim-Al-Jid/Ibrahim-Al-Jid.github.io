@@ -5,6 +5,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const s = t.about;
+import { isolate } from '../lib/bdi';
 ---
 <section id="about" class="section">
   <div class="wrap split">
@@ -36,7 +37,7 @@ const s = t.about;
             {history.map((h) => (
               <li>
                 <span class="year num">{h.year}</span>
-                <span>{h.text[lang]}</span>
+                <span set:html={isolate(h.text[lang])} />
               </li>
             ))}
           </ol>

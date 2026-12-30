@@ -18,8 +18,8 @@ const project = projects.find((p) => p.slug === cs.slug) ?? featured.find((p) =>
 const studySlugs = new Set(caseStudies.map((c) => c.slug));
 const hrefFor = (s: string) => (studySlugs.has(s) ? `/ar/work/${s}` : null);
 // Keep numeric runs LTR inside RTL prose, so "61.5%" does not print as "%61.5".
-const bdi = (m?: string) =>
-  !m ? '' : m.replace(/([0-9][0-9.,]*(?:\s?%|\s?(?:CI|GB|MB))?)/g, '<bdi dir="ltr">$1</bdi>');
+const bdi = (m?: string) => isolate(m);
+import { isolate } from '../../../lib/bdi';
 ---
 <Base lang="ar" title={`${cs.titleAr} — إبراهيم حمدي`} description={project?.oneLiner.ar ?? cs.sections[0].body.ar}>
   <article class="wrap">

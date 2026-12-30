@@ -13,9 +13,9 @@ const archive = projects.filter((p) => !featuredSlugs.has(p.slug));
 const total = archive.length;
 const href = (slug: string) => (studySlugs.has(slug) ? `${base}/work/${slug}` : null);
 // Arabic runs put a trailing % on the wrong side of the number ("%61.5").
-// Isolate each numeric run so it keeps its own direction inside RTL text.
-const bdi = (m?: string) =>
-  !m ? '' : lang === 'ar' ? m.replace(/([0-9][0-9.,]*(?:\s?%|\s?(?:CI|GB|MB))?)/g, '<bdi dir="ltr">$1</bdi>') : m;
+// Isolate Latin-and-digit tokens so they keep their own direction inside RTL text.
+const bdi = (m?: string) => (lang === 'ar' ? isolate(m) : (m ?? ''));
+import { isolate } from '../lib/bdi';
 ---
 <section id="work" class="section">
   <div class="wrap split">
